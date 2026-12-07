@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google Analytics: replace G-XXXXXXXXXX with your measurement ID and uncomment (same on every page).
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Careers — Truss Health India</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo/truss-health-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/site.js" defer></script>
+</head>
+
+<body data-page="careers">
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="nav-in">
+      <a class="brand" href="index.html" aria-label="Truss Health home">
+        <svg class="brand-mark" viewBox="0 0 182 203" aria-hidden="true">
+          <rect class="grow-x" style="--i:0" x="0" y="0" width="182" height="21" />
+          <rect class="grow-y" style="--i:1" x="0" y="0" width="21" height="66" />
+          <rect class="grow-x" style="--i:2" x="54" y="48" width="90" height="21" />
+          <rect class="grow-y" style="--i:3" x="123" y="48" width="21" height="155" />
+          <rect class="grow-x-rev" style="--i:4" x="102" y="182" width="42" height="21" />
+        </svg>
+        <span class="brand-name"><b>TRUSS</b> <span>HEALTH</span></span>
+        <span class="brand-tag">India</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="careers.html" aria-current="page">Careers</a>
+        <a href="contact.html" class="pill">Talk to us →</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="section" id="careers">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Careers</span>
+          <h1 class="sec-title">Help us watch over every recovery.</h1>
+        </div>
+        <div class="careers-list">
+          <article class="job reveal">
+            <span class="idx">01</span>
+            <div class="mid">
+              <h3><button type="button" class="card-trigger">Marketing &amp; Sales Executive</button></h3>
+              <p>Drive the commercial &amp; clinical adoption of agentic-AI wound intelligence across hospital networks,
+                surgical centers, and wound care specialists across India. Build lasting healthcare partnerships that
+                transform patient recovery.</p>
+            </div>
+            <div class="meta">
+              <span class="loc">Powai, Mumbai</span>
+              <span class="apply">Apply <span class="arw">→</span></span>
+            </div>
+          </article>
+          <article class="job reveal">
+            <span class="idx">02</span>
+            <div class="mid">
+              <h3><button type="button" class="card-trigger">Electronics Engineering Intern</button></h3>
+              <p>Gain hands-on experience in medical device hardware engineering, sensor integration, and system testing
+                alongside our engineering team at AMTZ.</p>
+            </div>
+            <div class="meta">
+              <span class="loc">AMTZ, Visakhapatnam</span>
+              <span class="apply">Apply <span class="arw">→</span></span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="careersModal" class="modal" aria-labelledby="careersModalTitle">
+      <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+      <span class="label">Careers at Truss Health</span>
+      <h2 id="careersModalTitle" class="modal-title">Join Our Team</h2>
+
+      <div class="careers-note">
+        <p class="intro">We're excited to learn more about you!</p>
+        <p>Thank you for your interest in building the future of medical wound intelligence with <strong>Truss
+            Health</strong>! We are always looking for curious, passionate, and driven minds to help us watch over
+          every recovery.</p>
+        <p>Please send your CV / Resume along with a brief introduction to <strong
+            class="email">info@trusshealth.ai</strong>. Our talent team will review your application and respond
+          warmly!</p>
+      </div>
+
+      <div class="form-actions">
+        <a id="careersEmailBtn" href="mailto:info@trusshealth.ai" class="btn btn-primary">Send Resume via Email <span
+            class="arw">→</span></a>
+        <button id="careersCopyBtn" type="button" class="btn btn-ghost">Copy Email Address</button>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <img class="foot-logo" src="images/logo/truss-health-logo.svg" alt="Truss Health — AI Clinical Partner"
+          width="190" height="92" />
+        <p>Agentic AI for wound care — detecting complications early, predicting healing, proving what works.</p>
+        <p><a href="https://india.trusshealth.ai">india.trusshealth.ai &#8594;</a></p>
+      </div>
+      <div class="foot-meta">
+        <span class="hi">India</span> · Powai, Mumbai · +91 98197 01408<br />
+        Manufacturing · AMTZ, Visakhapatnam<br />
+        USA · Henderson, Nevada · +1 510 366 9717<br />
+        <a href="mailto:info@trusshealth.ai">info@trusshealth.ai</a><br />
+        © 2026 Truss Health. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

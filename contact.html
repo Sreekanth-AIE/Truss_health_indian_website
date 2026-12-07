@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- Google Analytics: replace G-XXXXXXXXXX with your measurement ID and uncomment (same on every page).
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  -->
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Truss Health India</title>
+  <link rel="icon" type="image/svg+xml" href="images/logo/truss-health-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/site.css" />
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="js/site.js" defer></script>
+</head>
+
+<body data-page="contact">
+
+  <nav class="site-nav" aria-label="Main">
+    <div class="nav-in">
+      <a class="brand" href="index.html" aria-label="Truss Health home">
+        <svg class="brand-mark" viewBox="0 0 182 203" aria-hidden="true">
+          <rect class="grow-x" style="--i:0" x="0" y="0" width="182" height="21" />
+          <rect class="grow-y" style="--i:1" x="0" y="0" width="21" height="66" />
+          <rect class="grow-x" style="--i:2" x="54" y="48" width="90" height="21" />
+          <rect class="grow-y" style="--i:3" x="123" y="48" width="21" height="155" />
+          <rect class="grow-x-rev" style="--i:4" x="102" y="182" width="42" height="21" />
+        </svg>
+        <span class="brand-name"><b>TRUSS</b> <span>HEALTH</span></span>
+        <span class="brand-tag">India</span>
+      </a>
+      <button class="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="18" x2="21" y2="18" />
+        </svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html" class="pill">Talk to us →</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Contact</span>
+          <h1 class="sec-title">Built across two continents, one standard of care.</h1>
+        </div>
+        <div class="offices">
+          <article class="office reveal" data-office="Truss Health India (Powai, Mumbai)">
+            <span class="label">India · Registered Office</span>
+            <h3><button type="button" class="card-trigger">Truss Health India</button></h3>
+            <div class="role">Product &amp; clinical operations</div>
+            <address>401, Omega House, Main Street<br />Powai, Mumbai, Maharashtra&nbsp;400076<br />India</address>
+            <div class="lines">
+              <a href="tel:+919819701408"><span class="ic" aria-hidden="true">☎</span>+91 98197 01408</a>
+            </div>
+          </article>
+          <article class="office reveal" data-office="AMTZ Site (Visakhapatnam)">
+            <span class="label">India · Manufacturing Site</span>
+            <h3><button type="button" class="card-trigger">AMTZ, Visakhapatnam</button></h3>
+            <div class="role">Device manufacturing</div>
+            <address>1st Floor, I-HUB Building, Survey No. 480/2<br />AMTZ Campus, Opp. Pragati
+              Maidan<br />Pegadagantyada Mandal, Nadupura Village<br />Visakhapatnam&nbsp;530031, Andhra Pradesh, India
+            </address>
+            <div class="lines">
+              <a href="tel:+919819701408"><span class="ic" aria-hidden="true">☎</span>+91 98197 01408</a>
+              <a class="email" href="mailto:info@trusshealth.ai"><span class="ic" aria-hidden="true">✉</span>info@trusshealth.ai</a>
+            </div>
+            <span class="partner-note">— In partnership with AMTZ (ISO 13485:2016 Facility)</span>
+          </article>
+          <article class="office reveal" data-office="Truss Health Inc. (Henderson, NV, USA)">
+            <span class="label">USA · Headquarters</span>
+            <h3><button type="button" class="card-trigger">Truss Health Inc.</button></h3>
+            <div class="role">Corporate &amp; R&amp;D</div>
+            <address>64 Desert Highlands Drive<br />Henderson, NV 89052<br />United States</address>
+            <div class="lines">
+              <a href="tel:+15103669717"><span class="ic" aria-hidden="true">☎</span>+1 510 366 9717</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="contactModal" class="modal" aria-labelledby="contactModalTitle">
+      <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
+      <span class="label">Direct Contact &amp; Inquiry</span>
+      <h2 id="contactModalTitle" class="modal-title">Contact Office</h2>
+      <p id="contactModalDesc" class="modal-desc">Send a message directly to our team or launch your email client.</p>
+
+      <div id="contactSuccessAlert" class="notice" role="status" hidden>
+        <strong>✓ Message Draft Ready!</strong> Your default email app has been launched. If it didn't open, email us
+        directly at <a href="mailto:info@trusshealth.ai">info@trusshealth.ai</a>.
+      </div>
+
+      <form id="contactForm" class="modal-form">
+        <div class="form-group">
+          <label for="contactName">YOUR FULL NAME</label>
+          <input type="text" id="contactName" class="form-control" placeholder="Dr. Sarah Jenkins" autocomplete="name" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmail">EMAIL ADDRESS</label>
+          <input type="email" id="contactEmail" class="form-control" placeholder="sarah@hospital.org" autocomplete="email" required />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">PHONE NUMBER (OPTIONAL)</label>
+          <input type="tel" id="contactPhone" class="form-control" placeholder="+91 98765 43210" autocomplete="tel" />
+        </div>
+        <div class="form-group">
+          <label for="contactTarget">DESTINATION OFFICE</label>
+          <input type="text" id="contactTarget" class="form-control" readonly />
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">YOUR MESSAGE OR INQUIRY</label>
+          <textarea id="contactMessage" class="form-control"
+            placeholder="How can we assist your clinical or hospital care team?" required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Send via Email <span class="arw">→</span></button>
+          <a href="mailto:info@trusshealth.ai" class="btn btn-ghost">Open Email App</a>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <img class="foot-logo" src="images/logo/truss-health-logo.svg" alt="Truss Health — AI Clinical Partner"
+          width="190" height="92" />
+        <p>Agentic AI for wound care — detecting complications early, predicting healing, proving what works.</p>
+        <p><a href="https://india.trusshealth.ai">india.trusshealth.ai &#8594;</a></p>
+      </div>
+      <div class="foot-meta">
+        <span class="hi">India</span> · Powai, Mumbai · +91 98197 01408<br />
+        Manufacturing · AMTZ, Visakhapatnam<br />
+        USA · Henderson, Nevada · +1 510 366 9717<br />
+        <a href="mailto:info@trusshealth.ai">info@trusshealth.ai</a><br />
+        © 2026 Truss Health. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>
