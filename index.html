@@ -61,22 +61,6 @@
     </div>
   </nav>
 
-  <!-- Gradients shared by the hero chart and the platform sparklines -->
-  <svg class="svg-defs" aria-hidden="true" focusable="false">
-    <defs>
-      <linearGradient id="thermal" x1="0" y1="1" x2="1" y2="0">
-        <stop class="stop-1" offset="0" />
-        <stop class="stop-2" offset="0.42" />
-        <stop class="stop-3" offset="0.72" />
-        <stop class="stop-4" offset="0.9" />
-      </linearGradient>
-      <linearGradient id="band-fill" x1="0" y1="0" x2="0" y2="1">
-        <stop class="band-top" offset="0" />
-        <stop class="band-bottom" offset="1" />
-      </linearGradient>
-    </defs>
-  </svg>
-
   <main>
 
     <!-- HERO -->
@@ -103,6 +87,16 @@
           <svg class="chart" viewBox="0 0 560 300" role="img"
             aria-label="Healing trajectory monitor showing an early complication signal">
             <defs>
+              <linearGradient id="thermal" x1="0" y1="1" x2="1" y2="0">
+                <stop class="stop-1" offset="0" />
+                <stop class="stop-2" offset="0.42" />
+                <stop class="stop-3" offset="0.72" />
+                <stop class="stop-4" offset="0.9" />
+              </linearGradient>
+              <linearGradient id="band-fill" x1="0" y1="0" x2="0" y2="1">
+                <stop class="band-top" offset="0" />
+                <stop class="band-bottom" offset="1" />
+              </linearGradient>
               <clipPath id="predicted-clip">
                 <rect class="chart-predicted-reveal" x="36" y="100" width="508" height="172" />
               </clipPath>

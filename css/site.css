@@ -6,7 +6,6 @@
 :root {
   /* Brand palette (the colours in use; full set in the brand palette sheet) */
   --white: #ffffff;
-  --navy-900: #031c3d;
   --navy-800: #032654;
   --navy-700: #013273;
   --blue-500: #268ff5;
@@ -16,28 +15,28 @@
 
   /* Roles */
   --bg: var(--white);
-  --bg-alt: color-mix(in srgb, var(--navy-900) 4%, var(--white));
+  --bg-alt: color-mix(in srgb, var(--navy-800) 4%, var(--white));
   --surface: var(--white);
-  --ink: var(--navy-900);
-  --ink-soft: color-mix(in srgb, var(--navy-900) 74%, var(--white));
+  --ink: var(--navy-800);
+  --ink-soft: color-mix(in srgb, var(--navy-800) 74%, var(--white));
   --brand: var(--navy-800);
   --action: var(--navy-700);
   --highlight: var(--yellow-500);
   --focus: var(--navy-700);
   --alert: var(--orange-500);
-  --line: color-mix(in srgb, var(--navy-900) 12%, transparent);
-  --line-strong: color-mix(in srgb, var(--navy-900) 24%, transparent);
-  --shadow: color-mix(in srgb, var(--navy-900) 45%, transparent);
+  --line: color-mix(in srgb, var(--navy-800) 12%, transparent);
+  --line-strong: color-mix(in srgb, var(--navy-800) 24%, transparent);
+  --shadow: color-mix(in srgb, var(--navy-800) 45%, transparent);
 
   /* Dark panels (hero monitor, mission/vision, footer) */
-  --screen: var(--navy-900);
+  --screen: var(--navy-800);
   --screen-ink: var(--white);
-  --screen-muted: color-mix(in srgb, var(--white) 62%, var(--navy-900));
+  --screen-muted: color-mix(in srgb, var(--white) 62%, var(--navy-800));
   --screen-line: color-mix(in srgb, var(--white) 10%, transparent);
 
   /* Chart-paper grid: fine 24px squares inside bolder 120px squares */
-  --grid-minor: color-mix(in srgb, var(--navy-900) 4%, transparent);
-  --grid-major: color-mix(in srgb, var(--navy-900) 8%, transparent);
+  --grid-minor: color-mix(in srgb, var(--navy-800) 4%, transparent);
+  --grid-major: color-mix(in srgb, var(--navy-800) 8%, transparent);
 
   /* Type */
   --font-display: "Montserrat", system-ui, sans-serif;
@@ -95,13 +94,7 @@ a {
 
 ::selection {
   background: var(--highlight);
-  color: var(--navy-900);
-}
-
-.svg-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
+  color: var(--navy-800);
 }
 
 .wrap {
@@ -151,7 +144,7 @@ a {
   height: 10px;
   border-radius: 2px;
   background: var(--highlight);
-  box-shadow: inset 0 0 0 1.5px var(--navy-900);
+  box-shadow: inset 0 0 0 1.5px var(--navy-800);
 }
 
 .sec-head {
@@ -330,7 +323,7 @@ a {
 }
 
 .nav-links a.pill {
-  color: var(--navy-900);
+  color: var(--navy-800);
   background: var(--highlight);
   font-weight: 600;
   padding: 9px 18px;
@@ -339,7 +332,7 @@ a {
 }
 
 .nav-links a.pill:hover {
-  background: var(--navy-900);
+  background: var(--navy-800);
   color: var(--highlight);
   transform: translateY(-1px);
 }
@@ -424,7 +417,7 @@ a {
 
 /* Yellow chart-paper panel behind the hero copy only */
 .hero-copy {
-  --paper-grid: color-mix(in srgb, var(--navy-900) 9%, transparent);
+  --paper-grid: color-mix(in srgb, var(--navy-800) 9%, transparent);
   padding: clamp(28px, 4vw, 48px);
   border-radius: var(--radius);
   background:
@@ -446,27 +439,27 @@ a {
    descenders of the line above (the "p" in "complication") */
 .hero h1 .em {
   color: var(--highlight);
-  background: linear-gradient(var(--navy-900), var(--navy-900)) 0 .17em / 100% .92em no-repeat;
+  background: linear-gradient(var(--navy-800), var(--navy-800)) 0 .17em / 100% .92em no-repeat;
   padding: 0 .14em;
   white-space: nowrap;
 }
 
 .hero .eyebrow {
-  color: var(--navy-900);
+  color: var(--navy-800);
 }
 
 .hero .lede {
-  color: color-mix(in srgb, var(--navy-900) 86%, var(--highlight));
+  color: color-mix(in srgb, var(--navy-800) 86%, var(--highlight));
   margin-bottom: 32px;
 }
 
 .hero .btn-primary {
-  background: var(--navy-900);
+  background: var(--navy-800);
   color: var(--highlight);
 }
 
 .hero .btn-ghost {
-  border-color: var(--navy-900);
+  border-color: var(--navy-800);
 }
 
 .cta-row {
@@ -673,7 +666,7 @@ a {
   grid-template-columns: repeat(3, 1fr);
   background: var(--surface);
   border: 1px solid var(--line-strong);
-  border-top: 4px solid var(--navy-900);
+  border-top: 4px solid var(--navy-800);
   border-radius: var(--radius);
 }
 
@@ -696,7 +689,7 @@ a {
   margin-bottom: 20px;
   padding: 5px 10px;
   border-radius: 3px;
-  background: var(--navy-900);
+  background: var(--navy-800);
   color: var(--highlight);
 }
 
@@ -740,7 +733,7 @@ a {
 
 .spark-actual {
   fill: none;
-  stroke: url(#thermal);
+  stroke: var(--action);
   stroke-width: 2.6;
 }
 
@@ -869,7 +862,7 @@ a {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--navy-900);
+  background: var(--navy-800);
 }
 
 .partner-photo img {
@@ -912,7 +905,7 @@ a {
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--navy-900);
+  color: var(--navy-800);
   background: var(--highlight);
   padding: 6px 12px;
   border-radius: 100px;
@@ -926,7 +919,7 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--navy-900);
+  background: var(--navy-800);
 }
 
 .partner-body {
@@ -1027,7 +1020,7 @@ a {
   height: 18px;
   border-radius: 3px;
   background: var(--highlight);
-  color: var(--navy-900);
+  color: var(--navy-800);
   font-size: 11px;
   font-weight: 800;
 }
@@ -1109,7 +1102,7 @@ a {
   display: block;
   margin: 0 -26px 22px;
   padding: 12px 26px;
-  background: var(--navy-900);
+  background: var(--navy-800);
   color: var(--highlight);
 }
 
@@ -1209,7 +1202,7 @@ a {
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
-  color: var(--navy-900);
+  color: var(--navy-800);
 }
 
 .job h3 {
@@ -1283,7 +1276,7 @@ a {
 }
 
 .modal::backdrop {
-  background: color-mix(in srgb, var(--navy-900) 65%, transparent);
+  background: color-mix(in srgb, var(--navy-800) 65%, transparent);
   backdrop-filter: blur(6px);
 }
 
@@ -1340,7 +1333,7 @@ a {
 .notice {
   padding: 14px 16px;
   background: color-mix(in srgb, var(--highlight) 22%, var(--white));
-  border-left: 4px solid var(--navy-900);
+  border-left: 4px solid var(--navy-800);
   border-radius: var(--radius);
   margin-bottom: 18px;
   font-size: 14px;
@@ -1442,7 +1435,7 @@ textarea.form-control {
   right: 24px;
   left: auto;
   z-index: 1100;
-  background: var(--navy-900);
+  background: var(--navy-800);
   color: var(--white);
   font-family: var(--font-display);
   font-size: 13px;
@@ -1464,7 +1457,7 @@ textarea.form-control {
 /* ---------- Footer ---------- */
 .site-footer {
   position: relative;
-  background: var(--navy-900);
+  background: var(--navy-800);
   color: var(--screen-muted);
   padding: 72px 0 44px;
 }
@@ -1476,8 +1469,8 @@ textarea.form-control {
   inset: 0 0 auto;
   height: 18px;
   background:
-    repeating-linear-gradient(90deg, var(--navy-900) 0 2px, transparent 2px 50px) 0 0 / 100% 12px no-repeat,
-    repeating-linear-gradient(90deg, var(--navy-900) 0 1px, transparent 1px 10px) 0 0 / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--navy-800) 0 2px, transparent 2px 50px) 0 0 / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, var(--navy-800) 0 1px, transparent 1px 10px) 0 0 / 100% 6px no-repeat,
     var(--highlight);
 }
 
