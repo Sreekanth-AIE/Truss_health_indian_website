@@ -412,13 +412,7 @@ a {
 
 /* ---------- Hero ---------- */
 .hero {
-  --hero-grid: color-mix(in srgb, var(--navy-900) 9%, transparent);
-  padding: clamp(48px, 8vw, 88px) 0 clamp(56px, 8vw, 96px);
-  background:
-    linear-gradient(var(--hero-grid) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, var(--highlight) 50%, var(--navy-900) 50%);
-  border-bottom: 4px solid var(--navy-900);
+  padding: clamp(24px, 4vw, 48px) 0 clamp(48px, 7vw, 88px);
 }
 
 .hero-grid {
@@ -428,18 +422,31 @@ a {
   align-items: center;
 }
 
+/* Yellow chart-paper panel behind the hero copy only */
+.hero-copy {
+  --paper-grid: color-mix(in srgb, var(--navy-900) 9%, transparent);
+  padding: clamp(28px, 4vw, 48px);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(var(--paper-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--paper-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--highlight);
+}
+
 .hero h1 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(36px, 5.2vw, 64px);
-  line-height: 1.04;
+  font-size: clamp(34px, 4.6vw, 58px);
+  line-height: 1.1;
   letter-spacing: -.03em;
   margin: 22px 0 24px;
 }
 
+/* Navy block trimmed to the letter height, so it never touches the
+   descenders of the line above (the "p" in "complication") */
 .hero h1 .em {
   color: var(--highlight);
-  background: var(--navy-900);
+  background: linear-gradient(var(--navy-900), var(--navy-900)) 0 .17em / 100% .92em no-repeat;
   padding: 0 .14em;
   white-space: nowrap;
 }
@@ -469,16 +476,9 @@ a {
 }
 
 @media (max-width: 860px) {
-  .hero {
-    background:
-      linear-gradient(var(--hero-grid) 1px, transparent 1px) 0 0 / 24px 24px,
-      linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px) 0 0 / 24px 24px,
-      var(--highlight);
-  }
-
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 48px;
+    gap: 32px;
   }
 }
 
