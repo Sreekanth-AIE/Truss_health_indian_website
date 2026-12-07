@@ -5,36 +5,39 @@
 /* ---------- Tokens ---------- */
 :root {
   /* Brand palette (the colours in use; full set in the brand palette sheet) */
+  --white: #ffffff;
   --navy-900: #031c3d;
   --navy-800: #032654;
   --navy-700: #013273;
   --blue-500: #268ff5;
   --yellow-500: #ffd100;
   --orange-500: #fe7203;
-  --cream-50: #fdf8f4;
-  --cream-100: #faf0ea;
-  --cream-200: #fffaf3;
   --grey-500: #808285;
 
   /* Roles */
-  --bg: var(--cream-50);
-  --bg-alt: var(--cream-100);
-  --surface: var(--cream-200);
+  --bg: var(--white);
+  --bg-alt: color-mix(in srgb, var(--navy-900) 4%, var(--white));
+  --surface: var(--white);
   --ink: var(--navy-900);
-  --ink-soft: color-mix(in srgb, var(--navy-900) 74%, var(--cream-50));
+  --ink-soft: color-mix(in srgb, var(--navy-900) 74%, var(--white));
   --brand: var(--navy-800);
   --action: var(--navy-700);
-  --accent: var(--blue-500);
+  --highlight: var(--yellow-500);
+  --focus: var(--navy-700);
   --alert: var(--orange-500);
   --line: color-mix(in srgb, var(--navy-900) 12%, transparent);
   --line-strong: color-mix(in srgb, var(--navy-900) 24%, transparent);
   --shadow: color-mix(in srgb, var(--navy-900) 45%, transparent);
 
-  /* Dark panels (hero monitor, mission/vision) */
+  /* Dark panels (hero monitor, mission/vision, footer) */
   --screen: var(--navy-900);
-  --screen-ink: var(--cream-50);
-  --screen-muted: color-mix(in srgb, var(--cream-50) 58%, var(--navy-900));
-  --screen-line: color-mix(in srgb, var(--cream-50) 10%, transparent);
+  --screen-ink: var(--white);
+  --screen-muted: color-mix(in srgb, var(--white) 62%, var(--navy-900));
+  --screen-line: color-mix(in srgb, var(--white) 10%, transparent);
+
+  /* Chart-paper grid: fine 24px squares inside bolder 120px squares */
+  --grid-minor: color-mix(in srgb, var(--navy-900) 4%, transparent);
+  --grid-major: color-mix(in srgb, var(--navy-900) 8%, transparent);
 
   /* Type */
   --font-display: "Montserrat", system-ui, sans-serif;
@@ -43,7 +46,7 @@
   /* Layout & motion */
   --maxw: 1200px;
   --gutter: clamp(20px, 4vw, 32px);
-  --radius: 16px;
+  --radius: 6px;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -86,13 +89,13 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
 ::selection {
-  background: var(--navy-800);
-  color: var(--cream-50);
+  background: var(--highlight);
+  color: var(--navy-900);
 }
 
 .svg-defs {
@@ -116,6 +119,19 @@ a {
   border-block: 1px solid var(--line);
 }
 
+/* Chart-paper backdrop for the content sections */
+#platform,
+#certification,
+#contact,
+#careers {
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+
 /* ---------- Type helpers ---------- */
 .eyebrow {
   font-family: var(--font-display);
@@ -131,16 +147,25 @@ a {
 
 .eyebrow::before {
   content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--highlight);
+  box-shadow: inset 0 0 0 1.5px var(--navy-900);
 }
 
 .sec-head {
   max-width: 680px;
   margin-bottom: 56px;
+}
+
+.sec-head::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 22px;
+  background: var(--highlight);
 }
 
 .sec-title {
@@ -186,7 +211,7 @@ a {
 
 .btn-primary {
   background: var(--brand);
-  color: var(--cream-50);
+  color: var(--white);
 }
 
 .btn-primary:hover {
@@ -203,7 +228,7 @@ a {
 .btn-ghost:hover {
   border-color: var(--brand);
   background: var(--brand);
-  color: var(--cream-50);
+  color: var(--white);
 }
 
 .arw {
@@ -299,14 +324,14 @@ a {
 
 .nav-links a[aria-current="page"]:not(.pill) {
   text-decoration: underline;
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 2px;
+  text-decoration-color: var(--highlight);
+  text-decoration-thickness: 3px;
   text-underline-offset: 8px;
 }
 
 .nav-links a.pill {
-  color: var(--cream-50);
-  background: var(--brand);
+  color: var(--navy-900);
+  background: var(--highlight);
   font-weight: 600;
   padding: 9px 18px;
   border-radius: 100px;
@@ -314,7 +339,8 @@ a {
 }
 
 .nav-links a.pill:hover {
-  background: var(--action);
+  background: var(--navy-900);
+  color: var(--highlight);
   transform: translateY(-1px);
 }
 
@@ -386,7 +412,13 @@ a {
 
 /* ---------- Hero ---------- */
 .hero {
+  --hero-grid: color-mix(in srgb, var(--navy-900) 9%, transparent);
   padding: clamp(48px, 8vw, 88px) 0 clamp(56px, 8vw, 96px);
+  background:
+    linear-gradient(var(--hero-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--highlight) 50%, var(--navy-900) 50%);
+  border-bottom: 4px solid var(--navy-900);
 }
 
 .hero-grid {
@@ -406,12 +438,28 @@ a {
 }
 
 .hero h1 .em {
-  color: var(--accent);
+  color: var(--highlight);
+  background: var(--navy-900);
+  padding: 0 .14em;
   white-space: nowrap;
 }
 
+.hero .eyebrow {
+  color: var(--navy-900);
+}
+
 .hero .lede {
+  color: color-mix(in srgb, var(--navy-900) 86%, var(--highlight));
   margin-bottom: 32px;
+}
+
+.hero .btn-primary {
+  background: var(--navy-900);
+  color: var(--highlight);
+}
+
+.hero .btn-ghost {
+  border-color: var(--navy-900);
 }
 
 .cta-row {
@@ -421,6 +469,13 @@ a {
 }
 
 @media (max-width: 860px) {
+  .hero {
+    background:
+      linear-gradient(var(--hero-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, var(--hero-grid) 1px, transparent 1px) 0 0 / 24px 24px,
+      var(--highlight);
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
     gap: 48px;
@@ -429,7 +484,8 @@ a {
 
 /* Monitor panel */
 .device {
-  background: var(--screen);
+  background: var(--navy-800);
+  border: 1px solid var(--screen-line);
   color: var(--screen-ink);
   border-radius: var(--radius);
   padding: 20px 20px 16px;
@@ -443,7 +499,7 @@ a {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(120% 80% at 80% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 55%);
+  background: radial-gradient(120% 80% at 80% 0%, color-mix(in srgb, var(--blue-500) 14%, transparent), transparent 55%);
 }
 
 .dev-top {
@@ -473,7 +529,7 @@ a {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: .12em;
-  color: var(--accent);
+  color: var(--highlight);
 }
 
 .blip {
@@ -615,7 +671,10 @@ a {
 .caps {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line-strong);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-top: 4px solid var(--navy-900);
+  border-radius: var(--radius);
 }
 
 .cap {
@@ -633,8 +692,12 @@ a {
 }
 
 .cap .label {
-  display: block;
+  display: inline-block;
   margin-bottom: 20px;
+  padding: 5px 10px;
+  border-radius: 3px;
+  background: var(--navy-900);
+  color: var(--highlight);
 }
 
 .cap h3 {
@@ -664,7 +727,7 @@ a {
 
 .spark-line {
   fill: none;
-  stroke: var(--accent);
+  stroke: var(--action);
   stroke-width: 2.5;
 }
 
@@ -692,7 +755,7 @@ a {
 }
 
 .spark-bar {
-  fill: var(--accent);
+  fill: var(--action);
 }
 
 @media (max-width: 760px) {
@@ -710,7 +773,8 @@ a {
 .mv {
   background: var(--screen);
   color: var(--screen-ink);
-  border-radius: 20px;
+  border-radius: var(--radius);
+  border-left: 6px solid var(--highlight);
   padding: clamp(40px, 6vw, 84px) clamp(24px, 5vw, 72px);
   position: relative;
   overflow: hidden;
@@ -722,8 +786,10 @@ a {
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 50%),
-    radial-gradient(70% 90% at 0% 100%, color-mix(in srgb, var(--alert) 10%, transparent), transparent 50%);
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--highlight) 12%, transparent), transparent 50%),
+    linear-gradient(var(--screen-line) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, var(--screen-line) 1px, transparent 1px) 0 0 / 24px 24px;
+  opacity: .7;
 }
 
 .mv .eyebrow {
@@ -745,7 +811,7 @@ a {
   font-weight: 600;
   letter-spacing: .2em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--highlight);
   margin-bottom: 18px;
   display: flex;
   align-items: center;
@@ -768,7 +834,7 @@ a {
 }
 
 .mv-block .hl {
-  color: var(--accent);
+  color: var(--highlight);
 }
 
 @media (max-width: 760px) {
@@ -817,18 +883,37 @@ a {
   transform: scale(1.03);
 }
 
+/* Capture-frame corners, like an imaging viewfinder */
+.partner-photo::after {
+  --c: var(--highlight);
+  content: "";
+  position: absolute;
+  inset: 12px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 22px 3px,
+    linear-gradient(var(--c), var(--c)) top left / 3px 22px,
+    linear-gradient(var(--c), var(--c)) top right / 22px 3px,
+    linear-gradient(var(--c), var(--c)) top right / 3px 22px,
+    linear-gradient(var(--c), var(--c)) bottom left / 22px 3px,
+    linear-gradient(var(--c), var(--c)) bottom left / 3px 22px,
+    linear-gradient(var(--c), var(--c)) bottom right / 22px 3px,
+    linear-gradient(var(--c), var(--c)) bottom right / 3px 22px;
+  background-repeat: no-repeat;
+}
+
 .badge {
   position: absolute;
-  top: 14px;
-  left: 14px;
+  z-index: 1;
+  top: 24px;
+  left: 24px;
   font-family: var(--font-display);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: .14em;
   text-transform: uppercase;
-  color: var(--cream-50);
-  background: color-mix(in srgb, var(--navy-900) 78%, transparent);
-  backdrop-filter: blur(4px);
+  color: var(--navy-900);
+  background: var(--highlight);
   padding: 6px 12px;
   border-radius: 100px;
   display: flex;
@@ -841,8 +926,7 @@ a {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent);
+  background: var(--navy-900);
 }
 
 .partner-body {
@@ -895,7 +979,7 @@ a {
   place-items: center;
   padding: 12px;
   overflow: hidden;
-  box-shadow: 0 10px 24px -12px var(--shadow);
+  box-shadow: 0 0 0 6px var(--highlight), 0 16px 30px -14px var(--shadow);
 }
 
 /* The seal artwork is centred in a wide transparent PNG; scale it to fill the circle */
@@ -937,7 +1021,14 @@ a {
 }
 
 .trust-pill .check {
-  color: var(--action);
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--highlight);
+  color: var(--navy-900);
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -987,7 +1078,7 @@ a {
 
 .office:has(.card-trigger:focus-visible),
 .job:has(.card-trigger:focus-visible) {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -1000,8 +1091,9 @@ a {
 
 .office {
   border: 1px solid var(--line-strong);
-  border-radius: 14px;
-  padding: 28px 26px;
+  border-radius: var(--radius);
+  padding: 0 26px 28px;
+  overflow: hidden;
   background: var(--surface);
   position: relative;
   transition: transform .25s, border-color .25s, box-shadow .25s;
@@ -1015,7 +1107,10 @@ a {
 
 .office .label {
   display: block;
-  margin-bottom: 14px;
+  margin: 0 -26px 22px;
+  padding: 12px 26px;
+  background: var(--navy-900);
+  color: var(--highlight);
 }
 
 .office h3 {
@@ -1084,6 +1179,7 @@ a {
 
 /* ---------- Careers ---------- */
 .careers-list {
+  background: var(--surface);
   border-top: 1px solid var(--line-strong);
 }
 
@@ -1104,10 +1200,16 @@ a {
 }
 
 .job .idx {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: var(--highlight);
   font-family: var(--font-display);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy-900);
 }
 
 .job h3 {
@@ -1172,7 +1274,8 @@ a {
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   border: 1px solid var(--line-strong);
-  border-radius: 20px;
+  border-top: 6px solid var(--highlight);
+  border-radius: var(--radius);
   padding: 36px 32px;
   background: var(--bg);
   color: var(--ink);
@@ -1236,9 +1339,9 @@ a {
 
 .notice {
   padding: 14px 16px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid var(--accent);
-  border-radius: 10px;
+  background: color-mix(in srgb, var(--highlight) 22%, var(--white));
+  border-left: 4px solid var(--navy-900);
+  border-radius: var(--radius);
   margin-bottom: 18px;
   font-size: 14px;
   line-height: 1.45;
@@ -1280,8 +1383,8 @@ a {
 
 .form-control:focus {
   outline: none;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+  border-color: var(--action);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--highlight) 60%, transparent);
 }
 
 .form-control[readonly] {
@@ -1303,7 +1406,7 @@ textarea.form-control {
 .careers-note {
   background: var(--bg-alt);
   border: 1px solid var(--line-strong);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 22px;
   margin-bottom: 24px;
 }
@@ -1340,7 +1443,7 @@ textarea.form-control {
   left: auto;
   z-index: 1100;
   background: var(--navy-900);
-  color: var(--cream-50);
+  color: var(--white);
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 500;
@@ -1360,9 +1463,22 @@ textarea.form-control {
 
 /* ---------- Footer ---------- */
 .site-footer {
-  background: var(--bg-alt);
-  border-top: 1px solid var(--line-strong);
-  padding: 56px 0 44px;
+  position: relative;
+  background: var(--navy-900);
+  color: var(--screen-muted);
+  padding: 72px 0 44px;
+}
+
+/* Yellow measuring-ruler edge: long ticks every 50px, short ticks every 10px */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 18px;
+  background:
+    repeating-linear-gradient(90deg, var(--navy-900) 0 2px, transparent 2px 50px) 0 0 / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, var(--navy-900) 0 1px, transparent 1px 10px) 0 0 / 100% 6px no-repeat,
+    var(--highlight);
 }
 
 .foot-grid {
@@ -1380,13 +1496,13 @@ textarea.form-control {
 
 .foot-brand p {
   font-size: 14px;
-  color: var(--ink-soft);
   margin-top: 16px;
   max-width: 36ch;
 }
 
 .foot-brand a,
 .foot-meta a {
+  color: var(--highlight);
   text-decoration: none;
   font-weight: 500;
 }
@@ -1398,13 +1514,12 @@ textarea.form-control {
 
 .foot-meta {
   font-size: 13px;
-  color: var(--ink-soft);
   line-height: 1.9;
   text-align: right;
 }
 
 .foot-meta .hi {
-  color: var(--action);
+  color: var(--highlight);
   font-weight: 600;
 }
 
