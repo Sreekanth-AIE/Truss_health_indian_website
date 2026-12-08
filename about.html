@@ -51,6 +51,7 @@
       <div class="nav-links" id="nav-links">
         <a href="index.html">Home</a>
         <a href="about.html" aria-current="page">About</a>
+        <a href="news.html">News</a>
         <a href="contact.html">Contact</a>
         <a href="careers.html">Careers</a>
         <a href="contact.html#message" class="pill">Talk to us →</a>
@@ -60,8 +61,18 @@
 
   <main>
 
-    <!-- MISSION / VISION -->
-    <section class="section" id="about">
+    <!-- IN-PAGE NAVIGATION -->
+    <nav class="jump" aria-label="On this page">
+      <div class="wrap jump-in">
+        <span class="jump-lab">On this page</span>
+        <a href="#purpose"><span class="num" aria-hidden="true">01</span> Purpose</a>
+        <a href="#people-partners"><span class="num" aria-hidden="true">02</span> People and Partners</a>
+        <a href="#regulatory-research"><span class="num" aria-hidden="true">03</span> Regulatory and Research</a>
+      </div>
+    </nav>
+
+    <!-- PURPOSE: MISSION / VISION -->
+    <section class="section jump-target" id="purpose">
       <div class="wrap">
         <div class="mv reveal">
           <h1 class="eyebrow">About Truss Health</h1>
@@ -80,13 +91,51 @@
       </div>
     </section>
 
-    <!-- PARTNERS -->
-    <section class="section" id="partners">
+    <!-- PEOPLE AND PARTNERS -->
+    <section class="section jump-target" id="people-partners">
       <div class="wrap">
         <div class="sec-head reveal">
-          <span class="eyebrow">Partnerships</span>
+          <span class="eyebrow">People and Partners</span>
           <h2 class="sec-title">Backed by India's medtech backbone — and its clinicians.</h2>
         </div>
+
+        <h3 class="group-title reveal">People</h3>
+        <div class="people-grid">
+          <article class="person-card reveal">
+            <div class="person-photo">
+              <img src="images/people/dr-kosana-gangadhara-rao.jpg" width="600" height="750" loading="lazy"
+                alt="Portrait of Dr. Kosana Gangadhara Rao" />
+            </div>
+            <div class="person-body">
+              <span class="label">Country Manager · India</span>
+              <h4>Dr. Kosana Gangadhara Rao</h4>
+              <p class="creds">Doctorate in Management Studies</p>
+              <p>More than two decades in India's medical device and healthcare sector, with a deep understanding of
+                clinical workflows and of what it takes for new technology to be adopted at the point of care.
+                Dr. Kosana leads our work with hospitals, surgeons and clinical partners across India.</p>
+            </div>
+          </article>
+          <article class="person-card reveal">
+            <div class="person-photo">
+              <img src="images/people/dr-david-alper.jpg" width="600" height="750" loading="lazy"
+                alt="Portrait of Dr. David B. Alper" />
+            </div>
+            <div class="person-body">
+              <span class="label">Clinical Advisory Board</span>
+              <h4>Dr. David B. Alper</h4>
+              <p class="creds">DPM, FFPM RCPS (Glasg) · Member, Board of Trustees, American Podiatric Medical
+                Association</p>
+              <p>A podiatric physician and surgeon whose work centres on preventing limb loss from diabetes and
+                peripheral arterial disease. In 2026 he made his first visit to India as keynote speaker at the
+                IPACON Telangana Summit.</p>
+              <p class="board-note">Our Clinical Advisory Board brings together senior clinicians who lend their
+                medical expertise to Truss Health — guiding our clinical studies and advising on the medical
+                questions behind wound care.</p>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="group-title reveal">Partners</h3>
         <div class="partners-grid">
           <article class="partner-card reveal">
             <div class="partner-photo">
@@ -96,7 +145,7 @@
             </div>
             <div class="partner-body">
               <span class="label">Manufacturing · Ecosystem</span>
-              <h3>BioValley at AMTZ</h3>
+              <h4>BioValley at AMTZ</h4>
               <p>Partnering with the Andhra Pradesh MedTech Zone to build and scale the device inside India's largest
                 medical-technology ecosystem.</p>
             </div>
@@ -109,7 +158,7 @@
             </div>
             <div class="partner-body">
               <span class="label">Clinical · Deployment</span>
-              <h3>KIMS Hospitals</h3>
+              <h4>KIMS Hospitals</h4>
               <p>Bringing wound intelligence to the bedside with KIMS Hospitals — validating and deploying the
                 platform in live wound care.</p>
             </div>
@@ -122,33 +171,83 @@
             </div>
             <div class="partner-body">
               <span class="label">Clinical · Specialist Care</span>
-              <h3>Advanced Wound Healing Clinics</h3>
+              <h4>Advanced Wound Healing Clinics</h4>
               <p>Working with dedicated wound-care specialists to put multispectral wound intelligence directly into
                 everyday clinical practice.</p>
+            </div>
+          </article>
+          <article class="partner-card reveal">
+            <div class="partner-photo">
+              <img src="images/partners/unlv.jpg" width="800" height="533" loading="lazy"
+                alt="Truss Health and University of Nevada, Las Vegas teams at the partnership announcement" />
+            </div>
+            <div class="partner-body">
+              <span class="label">Academic · Research</span>
+              <h4>University of Nevada, Las Vegas</h4>
+              <p>Partnering with UNLV on healthcare research and commercialisation, industry collaboration, and
+                internships and mentorship for students.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ISO 13485 CERTIFICATION -->
-    <section class="section section-alt" id="certification">
-      <div class="wrap iso-grid reveal">
-        <div class="iso-seal">
-          <img src="images/certification/iso-13485.png" width="393" height="272" loading="lazy"
-            alt="ISO 13485:2016 Certified Medical Devices Quality Management" />
+    <!-- REGULATORY AND RESEARCH -->
+    <section class="section section-alt jump-target" id="regulatory-research">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <span class="eyebrow">Regulatory and Research</span>
+          <h2 class="sec-title">Licensed, certified and peer-reviewed.</h2>
         </div>
-        <div class="iso-content">
-          <span class="eyebrow">Quality &amp; Compliance</span>
-          <h2 class="sec-title">ISO 13485:2016 Medical Devices Quality Management System</h2>
-          <p class="lede">Truss Health operates under an officially certified ISO 13485:2016 QMS — adhering to
-            international medical device standards across hardware engineering, multispectral sensors, AMTZ
-            manufacturing, and AI software validation.</p>
-          <ul class="trust-pills">
-            <li class="trust-pill"><span class="check" aria-hidden="true">✓</span> Medical Device QMS Certified</li>
-            <li class="trust-pill"><span class="check" aria-hidden="true">✓</span> AMTZ Manufacturing Site</li>
-            <li class="trust-pill"><span class="check" aria-hidden="true">✓</span> Clinical Safety Validated</li>
-          </ul>
+        <div class="reg-grid">
+          <article class="reg-card reveal">
+            <div class="reg-seal">
+              <img src="images/certification/cdsco-licence-seal.svg" width="240" height="240" loading="lazy"
+                alt="CDSCO licensed: Medical Device Manufacturing Licence, India" />
+            </div>
+            <span class="label">Regulatory · India</span>
+            <h3>CDSCO Medical Device Manufacturing Licence</h3>
+            <p>Auralis, our AI-powered wound care platform, is licensed by the Central Drugs Standard Control
+              Organisation, India's national regulator for medical devices — clearing it for deployment as a
+              medical device across India.</p>
+            <ul class="reg-points">
+              <li><span class="check" aria-hidden="true">✓</span> Licensed as a medical device in India</li>
+              <li><span class="check" aria-hidden="true">✓</span> Cleared for clinical deployment</li>
+              <li><span class="check" aria-hidden="true">✓</span> Further clearances under way in additional markets</li>
+            </ul>
+          </article>
+          <article class="reg-card reveal">
+            <div class="reg-seal iso-seal">
+              <img src="images/certification/iso-13485.png" width="393" height="272" loading="lazy"
+                alt="ISO 13485:2016 Certified Medical Devices Quality Management" />
+            </div>
+            <span class="label">Quality &amp; Compliance</span>
+            <h3>ISO 13485:2016 Medical Devices Quality Management System</h3>
+            <p>Truss Health operates under an officially certified ISO 13485:2016 QMS — adhering to
+              international medical device standards across hardware engineering, multispectral sensors, AMTZ
+              manufacturing, and AI software validation.</p>
+            <ul class="reg-points">
+              <li><span class="check" aria-hidden="true">✓</span> Medical Device QMS Certified</li>
+              <li><span class="check" aria-hidden="true">✓</span> AMTZ Manufacturing Site</li>
+              <li><span class="check" aria-hidden="true">✓</span> Clinical Safety Validated</li>
+            </ul>
+          </article>
+          <article class="reg-card reveal">
+            <div class="reg-seal">
+              <img src="images/certification/jmir-publication-seal.svg" width="240" height="240" loading="lazy"
+                alt="Peer-reviewed publication: JMIR Formative Research, 2026, 749 patients" />
+            </div>
+            <span class="label">Research · Peer-reviewed</span>
+            <h3>Published in JMIR Formative Research</h3>
+            <p>Our study of 749 patients undergoing total knee arthroplasty at KIMS Hospitals examines how AI can help
+              clinicians assess post-operative wounds and identify potential complications earlier.</p>
+            <ul class="reg-points">
+              <li><span class="check" aria-hidden="true">✓</span> 749 patients, KIMS Hospitals, India</li>
+              <li><span class="check" aria-hidden="true">✓</span> Peer-reviewed, published 2026</li>
+            </ul>
+            <a class="reg-link" href="https://formative.jmir.org/2026/1/e99244" target="_blank" rel="noopener">Read
+              the publication <span class="arw" aria-hidden="true">↗</span></a>
+          </article>
         </div>
       </div>
     </section>

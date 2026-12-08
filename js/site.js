@@ -50,6 +50,54 @@
     el.classList.add('is-drawn');
   });
 
+  /* ---------- About: in-page navigation ---------- */
+  var jump = document.querySelector('.jump');
+
+  if (jump) {
+    var siteNav = document.querySelector('.site-nav');
+    var jumpLinks = jump.querySelectorAll('a[href^="#"]');
+    var targets = [];
+
+    // The bar sits under the sticky header, whose height changes with the screen
+    var setNavHeight = function () {
+      document.documentElement.style.setProperty('--nav-h', siteNav.offsetHeight + 'px');
+    };
+    setNavHeight();
+    window.addEventListener('resize', setNavHeight);
+
+    jumpLinks.forEach(function (link) {
+      var target = document.querySelector(link.getAttribute('href'));
+      if (target) targets.push({ link: link, el: target });
+    });
+
+    // The current section is the last one whose top has passed the bars
+    var markCurrent = function () {
+      var line = siteNav.offsetHeight + jump.offsetHeight + 80;
+      var current = targets[0];
+      targets.forEach(function (t) {
+        if (t.el.getBoundingClientRect().top <= line) current = t;
+      });
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+        current = targets[targets.length - 1];
+      }
+      targets.forEach(function (t) {
+        if (t === current) t.link.setAttribute('aria-current', 'true');
+        else t.link.removeAttribute('aria-current');
+      });
+    };
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        markCurrent();
+        ticking = false;
+      });
+    }, { passive: true });
+    markCurrent();
+  }
+
   /* ---------- Toast ---------- */
   var toast = document.getElementById('toast');
   var toastTimer;
