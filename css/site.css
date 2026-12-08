@@ -16,16 +16,14 @@
   --cream-200: #fffaf3;
   --grey-500: #808285;
 
-  /* Roles */
-  --bg: var(--cream-50);
-  --bg-alt: var(--cream-100);
-  --surface: var(--cream-200);
+  /* Roles (page backgrounds --bg, --bg-alt and --surface are set in theme.css) */
   --ink: var(--navy-900);
   --ink-soft: color-mix(in srgb, var(--navy-900) 74%, var(--cream-50));
   --brand: var(--navy-800);
   --action: var(--navy-700);
   --accent: var(--blue-500);
   --alert: var(--orange-500);
+  --alert-ink: color-mix(in srgb, var(--orange-500) 55%, var(--navy-900));
   --line: color-mix(in srgb, var(--navy-900) 12%, transparent);
   --line-strong: color-mix(in srgb, var(--navy-900) 24%, transparent);
   --shadow: color-mix(in srgb, var(--navy-900) 45%, transparent);
@@ -962,7 +960,7 @@ a {
   }
 }
 
-/* ---------- Clickable cards (offices, jobs) ---------- */
+/* ---------- Clickable cards (jobs) ---------- */
 .card-trigger {
   font: inherit;
   color: inherit;
@@ -985,32 +983,71 @@ a {
   outline: none;
 }
 
-.office:has(.card-trigger:focus-visible),
 .job:has(.card-trigger:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
-/* ---------- Contact offices ---------- */
+/* ---------- Contact: form beside the offices ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.contact-panel {
+  position: sticky;
+  top: 88px;
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 34px 32px;
+  background: var(--surface);
+  box-shadow: 0 30px 60px -40px var(--shadow);
+}
+
+.contact-panel .label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.panel-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 24px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.panel-desc {
+  font-size: 15px;
+  color: var(--ink-soft);
+  margin-bottom: 22px;
+}
+
 .offices {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  gap: 16px;
 }
 
 .office {
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  padding: 28px 26px;
+  padding: 26px 26px;
   background: var(--surface);
-  position: relative;
-  transition: transform .25s, border-color .25s, box-shadow .25s;
+  transition: border-color .25s, box-shadow .25s;
 }
 
-.office:hover {
-  transform: translateY(-3px);
-  border-color: var(--brand);
-  box-shadow: 0 22px 40px -26px var(--shadow);
+/* Information only, so the hover is a soft highlight, not a "click me" lift */
+@media (hover: hover) {
+  .office:hover {
+    border-color: var(--brand);
+    box-shadow: 0 18px 36px -28px var(--shadow);
+  }
+
+  .office:hover .label {
+    color: var(--action);
+  }
 }
 
 .office .label {
@@ -1046,8 +1083,6 @@ a {
 }
 
 .office .lines a {
-  position: relative;
-  z-index: 1;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink-soft);
@@ -1076,9 +1111,14 @@ a {
   color: var(--ink-soft);
 }
 
-@media (max-width: 860px) {
-  .offices {
+@media (max-width: 900px) {
+  .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .contact-panel {
+    position: static;
+    padding: 28px 22px;
   }
 }
 
@@ -1228,12 +1268,6 @@ a {
   padding-right: 40px;
 }
 
-.modal-desc {
-  font-size: 15px;
-  color: var(--ink-soft);
-  margin-bottom: 20px;
-}
-
 .notice {
   padding: 14px 16px;
   background: color-mix(in srgb, var(--accent) 12%, transparent);
@@ -1244,14 +1278,10 @@ a {
   line-height: 1.45;
 }
 
-.notice a {
-  font-weight: 600;
-}
-
-.modal-form {
+.contact-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .form-group {
@@ -1284,8 +1314,51 @@ a {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
-.form-control[readonly] {
-  background: var(--bg-alt);
+.form-control[aria-invalid="true"] {
+  border-color: var(--alert-ink);
+}
+
+.form-control[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--alert-ink) 18%, transparent);
+}
+
+.field-error,
+.form-error {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--alert-ink);
+}
+
+.field-error:empty,
+.form-error:empty {
+  display: none;
+}
+
+.field-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.field-foot .count {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Spam trap: off-screen, only bots fill it in */
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: wait;
 }
 
 textarea.form-control {

@@ -73,38 +73,155 @@
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
-  /* Contact page: office cards open the inquiry form */
-  var contactModal = document.getElementById('contactModal');
-  if (contactModal) {
-    var contactForm = document.getElementById('contactForm');
-    var contactNotice = document.getElementById('contactSuccessAlert');
+  /* ---------- Contact form ---------- */
+  var contactForm = document.getElementById('contactForm');
+  if (contactForm) {
+    var sentNotice = document.getElementById('contactSent');
+    var formError = document.getElementById('contactFormError');
+    var submitBtn = contactForm.querySelector('button[type="submit"]');
+    var messageBox = document.getElementById('contactMessage');
+    var messageCount = document.getElementById('contactMessageCount');
+    var EMAIL_TYPOS = {
+      'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com',
+      'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmaill.com': 'gmail.com',
+      'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.co': 'yahoo.com',
+      'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'outlook.co': 'outlook.com',
+      'rediffmail.co': 'rediffmail.com', 'redifmail.com': 'rediffmail.com'
+    };
 
-    document.querySelectorAll('.office .card-trigger').forEach(function (trigger) {
-      trigger.addEventListener('click', function () {
-        var officeName = trigger.closest('.office').getAttribute('data-office');
-        document.getElementById('contactModalTitle').textContent = 'Contact ' + trigger.textContent;
-        document.getElementById('contactModalDesc').textContent = 'Send an inquiry directly to our team at ' + officeName + '.';
-        document.getElementById('contactTarget').value = officeName;
-        contactNotice.hidden = true;
-        contactModal.showModal();
+    /* Each check returns an error message, or '' when the value is fine */
+    var checks = {
+      contactName: function (v) {
+        if (!v) return 'Please enter your name.';
+        if (v.length < 2) return 'Please enter your full name.';
+        if (!/^[\p{L}\p{M}][\p{L}\p{M} .'’-]*$/u.test(v)) return 'Use letters only — no numbers, emails or symbols.';
+        return '';
+      },
+      contactEmail: function (v) {
+        if (!v) return 'Please enter your email address.';
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@.]{2,}$/.test(v)) return 'Enter an email like name@hospital.org.';
+        var domain = v.split('@')[1].toLowerCase();
+        if (EMAIL_TYPOS[domain]) return 'Did you mean ' + v.split('@')[0] + '@' + EMAIL_TYPOS[domain] + '?';
+        return '';
+      },
+      contactPhone: function (v) {
+        if (!v) return '';
+        if (!/^\+?[\d\s().-]+$/.test(v)) return 'Use digits only, with an optional + and country code.';
+        var digits = v.replace(/\D/g, '').length;
+        if (digits < 7 || digits > 15) return 'Phone numbers have 7 to 15 digits.';
+        return '';
+      },
+      contactCompany: function (v) {
+        if (v && v.length < 2) return 'Please enter the full organization name.';
+        return '';
+      },
+      contactMessage: function (v) {
+        if (!v) return 'Please write your message.';
+        if (v.length < 10) return 'Please add a little more detail (at least 10 characters).';
+        return '';
+      }
+    };
+
+    function checkField(input) {
+      input.value = input.tagName === 'TEXTAREA' ? input.value.replace(/^\s+|\s+$/g, '') : input.value.trim().replace(/\s+/g, ' ');
+      var error = checks[input.id](input.value);
+      input.setAttribute('aria-invalid', String(!!error));
+      document.getElementById(input.id + 'Error').textContent = error;
+      return !error;
+    }
+
+    Object.keys(checks).forEach(function (id) {
+      var input = document.getElementById(id);
+      /* Check when the visitor leaves a field; once wrong, re-check while they fix it */
+      input.addEventListener('blur', function () { if (input.value) checkField(input); });
+      input.addEventListener('input', function () {
+        if (input.getAttribute('aria-invalid') === 'true') {
+          var error = checks[id](input.value.trim());
+          if (!error) checkField(input);
+        }
       });
     });
 
+    messageBox.addEventListener('input', function () {
+      messageCount.textContent = messageBox.value.length + ' / 1000';
+    });
+
+    /* "Talk to us" links land here: put the cursor in the first field */
+    if (location.hash === '#message') {
+      document.getElementById('contactName').focus({ preventScroll: true });
+    }
+
+    function setSending(sending) {
+      submitBtn.disabled = sending;
+      submitBtn.firstChild.textContent = sending ? 'Sending… ' : 'Send Message ';
+    }
+
+    function showSent() {
+      contactForm.reset();
+      messageCount.textContent = '0 / 1000';
+      sentNotice.hidden = false;
+      sentNotice.focus();
+    }
+
+    /* MailerLite answers with JSONP, the same way its own embed script sends the form */
+    function sendToMailerLite(params, done) {
+      var callback = 'mlContact' + Date.now();
+      var script = document.createElement('script');
+      var timer = setTimeout(function () { finish(null); }, 15000);
+      function finish(result) {
+        clearTimeout(timer);
+        window[callback] = function () {};
+        script.remove();
+        done(result);
+      }
+      window[callback] = finish;
+      script.onerror = function () { finish(null); };
+      script.src = contactForm.action + '?' + params + '&ajax=1&callback=' + callback;
+      document.body.appendChild(script);
+    }
+
+    contactForm.noValidate = true;
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = document.getElementById('contactName').value;
-      var email = document.getElementById('contactEmail').value;
-      var phone = document.getElementById('contactPhone').value;
-      var target = document.getElementById('contactTarget').value;
-      var msg = document.getElementById('contactMessage').value;
+      formError.textContent = '';
+      sentNotice.hidden = true;
 
-      window.location.href = mailto(
-        'Inquiry for ' + target + ' - ' + name,
-        'Full Name: ' + name + '\nEmail: ' + email + '\nPhone: ' + (phone || 'N/A') + '\nTarget Office: ' + target + '\n\nInquiry / Message:\n' + msg
-      );
+      var firstBad = null;
+      Object.keys(checks).forEach(function (id) {
+        var input = document.getElementById(id);
+        if (!checkField(input) && !firstBad) firstBad = input;
+      });
+      if (firstBad) {
+        firstBad.focus();
+        return;
+      }
 
-      contactNotice.hidden = false;
-      showToast('Launching email application...');
+      /* Bots fill the hidden trap field; people never see it */
+      if (document.getElementById('contactWebsite').value) {
+        showSent();
+        return;
+      }
+
+      var data = new FormData(contactForm);
+      data.delete('website');
+      setSending(true);
+      sendToMailerLite(new URLSearchParams(data).toString(), function (result) {
+        setSending(false);
+        if (result && result.success) {
+          showSent();
+          return;
+        }
+        if (result && result.errors && result.errors.fields) {
+          Object.keys(result.errors.fields).forEach(function (field) {
+            var input = contactForm.querySelector('[name="fields[' + field + ']"]');
+            if (input) {
+              input.setAttribute('aria-invalid', 'true');
+              document.getElementById(input.id + 'Error').textContent = 'Please check this field.';
+            }
+          });
+        }
+        formError.textContent = 'Sorry, your message could not be sent. Please check the form and try again.';
+      });
     });
   }
 

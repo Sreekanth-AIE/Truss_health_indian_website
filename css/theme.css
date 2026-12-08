@@ -1,0 +1,18 @@
+/* Site background theme — the one setting to change before uploading.
+   Two themes are written below. Exactly one must be active (not inside a comment).
+   Visitors always see the active one; there is no switch on the site. */
+
+/* Cream (brand palette) */
+:root {
+  --bg: var(--cream-50);
+  --bg-alt: var(--cream-100);
+  --surface: var(--cream-200);
+}
+
+/* Sand yellow (matches the MailerLite form background)
+:root {
+  --bg: #ebe3b3;
+  --bg-alt: #e2d8a3;
+  --surface: #f6f1d8;
+}
+*/

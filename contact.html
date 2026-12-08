@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Montserrat:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="css/theme.css" />
   <link rel="stylesheet" href="css/site.css" />
   <script>document.documentElement.classList.add('js');</script>
   <script src="js/site.js" defer></script>
@@ -52,7 +53,7 @@
         <a href="about.html">About</a>
         <a href="contact.html" aria-current="page">Contact</a>
         <a href="careers.html">Careers</a>
-        <a href="contact.html" class="pill">Talk to us →</a>
+        <a href="contact.html#message" class="pill">Talk to us →</a>
       </div>
     </div>
   </nav>
@@ -65,83 +66,101 @@
           <span class="eyebrow">Contact</span>
           <h1 class="sec-title">Built across two continents, one standard of care.</h1>
         </div>
-        <div class="offices">
-          <article class="office reveal" data-office="Truss Health India (Powai, Mumbai)">
-            <span class="label">India · Registered Office</span>
-            <h3><button type="button" class="card-trigger">Truss Health India</button></h3>
-            <div class="role">Product &amp; clinical operations</div>
-            <address>401, Omega House, Main Street<br />Powai, Mumbai, Maharashtra&nbsp;400076<br />India</address>
-            <div class="lines">
-              <a href="tel:+919819701408"><span class="ic" aria-hidden="true">☎</span>+91 98197 01408</a>
+        <div class="contact-grid">
+          <div class="contact-panel reveal" id="message">
+            <span class="label">Direct Contact &amp; Inquiry</span>
+            <h2 class="panel-title">Send a message</h2>
+            <p class="panel-desc">Send a message directly to our team.</p>
+
+            <div id="contactSent" class="notice" role="status" tabindex="-1" hidden>
+              <strong>✓ Message sent.</strong> Thank you — our team will get back to you.
             </div>
-          </article>
-          <article class="office reveal" data-office="AMTZ Site (Visakhapatnam)">
-            <span class="label">India · Manufacturing Site</span>
-            <h3><button type="button" class="card-trigger">AMTZ, Visakhapatnam</button></h3>
-            <div class="role">Device manufacturing</div>
-            <address>1st Floor, I-HUB Building, Survey No. 480/2<br />AMTZ Campus, Opp. Pragati
-              Maidan<br />Pegadagantyada Mandal, Nadupura Village<br />Visakhapatnam&nbsp;530031, Andhra Pradesh, India
-            </address>
-            <div class="lines">
-              <a href="tel:+919819701408"><span class="ic" aria-hidden="true">☎</span>+91 98197 01408</a>
-              <a class="email" href="mailto:info@trusshealth.ai"><span class="ic" aria-hidden="true">✉</span>info@trusshealth.ai</a>
-            </div>
-            <span class="partner-note">— In partnership with AMTZ (ISO 13485:2016 Facility)</span>
-          </article>
-          <article class="office reveal" data-office="Truss Health Inc. (Henderson, NV, USA)">
-            <span class="label">USA · Headquarters</span>
-            <h3><button type="button" class="card-trigger">Truss Health Inc.</button></h3>
-            <div class="role">Corporate &amp; R&amp;D</div>
-            <address>64 Desert Highlands Drive<br />Henderson, NV 89052<br />United States</address>
-            <div class="lines">
-              <a href="tel:+15103669717"><span class="ic" aria-hidden="true">☎</span>+1 510 366 9717</a>
-            </div>
-          </article>
+
+            <form id="contactForm" class="contact-form"
+              action="https://dashboard.mailerlite.com/jsonp/1586063/forms/204501554960533050/subscribe" method="post">
+              <div class="form-group">
+                <label for="contactName">YOUR FULL NAME</label>
+                <input type="text" id="contactName" name="fields[name]" class="form-control" placeholder="Dr. Sarah Jenkins"
+                  autocomplete="name" maxlength="80" required aria-describedby="contactNameError" />
+                <p class="field-error" id="contactNameError"></p>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">EMAIL ADDRESS</label>
+                <input type="email" id="contactEmail" name="fields[email]" class="form-control" placeholder="sarah@hospital.org"
+                  autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="contactEmailError" />
+                <p class="field-error" id="contactEmailError"></p>
+              </div>
+              <div class="form-group">
+                <label for="contactPhone">PHONE NUMBER (OPTIONAL)</label>
+                <input type="tel" id="contactPhone" name="fields[phone]" class="form-control" placeholder="+91 98765 43210"
+                  autocomplete="tel" inputmode="tel" maxlength="24" aria-describedby="contactPhoneError" />
+                <p class="field-error" id="contactPhoneError"></p>
+              </div>
+              <div class="form-group">
+                <label for="contactCompany">ORGANIZATION (OPTIONAL)</label>
+                <input type="text" id="contactCompany" name="fields[company]" class="form-control" placeholder="City Hospital"
+                  autocomplete="organization" maxlength="100" aria-describedby="contactCompanyError" />
+                <p class="field-error" id="contactCompanyError"></p>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">YOUR MESSAGE OR INQUIRY</label>
+                <textarea id="contactMessage" name="fields[last_name]" class="form-control"
+                  placeholder="How can we assist your clinical or hospital care team?" maxlength="1000" required
+                  aria-describedby="contactMessageError contactMessageCount"></textarea>
+                <div class="field-foot">
+                  <p class="field-error" id="contactMessageError"></p>
+                  <span class="count" id="contactMessageCount">0 / 1000</span>
+                </div>
+              </div>
+              <div class="trap" aria-hidden="true">
+                <label for="contactWebsite">Leave this empty</label>
+                <input type="text" id="contactWebsite" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+              <input type="hidden" name="ml-submit" value="1" />
+              <input type="hidden" name="anticsrf" value="true" />
+              <p id="contactFormError" class="form-error" role="alert"></p>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary">Send Message <span class="arw">→</span></button>
+              </div>
+            </form>
+          </div>
+
+          <div class="offices">
+            <article class="office reveal">
+              <span class="label">India · Registered Office</span>
+              <h3>Truss Health India</h3>
+              <div class="role">Product &amp; clinical operations</div>
+              <address>401, Omega House, Main Street<br />Powai, Mumbai, Maharashtra&nbsp;400076<br />India</address>
+              <div class="lines">
+                <a href="tel:+919819701408"><span class="ic" aria-hidden="true">☎</span>+91 98197 01408</a>
+              </div>
+            </article>
+            <article class="office reveal">
+              <span class="label">India · Manufacturing Site</span>
+              <h3>AMTZ, Visakhapatnam</h3>
+              <div class="role">Device manufacturing</div>
+              <address>1st Floor, I-HUB Building, Survey No. 480/2<br />AMTZ Campus, Opp. Pragati
+                Maidan<br />Pegadagantyada Mandal, Nadupura Village<br />Visakhapatnam&nbsp;530031, Andhra Pradesh, India
+              </address>
+              <div class="lines">
+                <a href="tel:+919819701408"><span class="ic" aria-hidden="true">☎</span>+91 98197 01408</a>
+                <a class="email" href="mailto:info@trusshealth.ai"><span class="ic" aria-hidden="true">✉</span>info@trusshealth.ai</a>
+              </div>
+              <span class="partner-note">— In partnership with AMTZ (ISO 13485:2016 Facility)</span>
+            </article>
+            <article class="office reveal">
+              <span class="label">USA · Headquarters</span>
+              <h3>Truss Health Inc.</h3>
+              <div class="role">Corporate &amp; R&amp;D</div>
+              <address>64 Desert Highlands Drive<br />Henderson, NV 89052<br />United States</address>
+              <div class="lines">
+                <a href="tel:+15103669717"><span class="ic" aria-hidden="true">☎</span>+1 510 366 9717</a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
-
-    <dialog id="contactModal" class="modal" aria-labelledby="contactModalTitle">
-      <button type="button" class="modal-close" aria-label="Close modal">&times;</button>
-      <span class="label">Direct Contact &amp; Inquiry</span>
-      <h2 id="contactModalTitle" class="modal-title">Contact Office</h2>
-      <p id="contactModalDesc" class="modal-desc">Send a message directly to our team or launch your email client.</p>
-
-      <div id="contactSuccessAlert" class="notice" role="status" hidden>
-        <strong>✓ Message Draft Ready!</strong> Your default email app has been launched. If it didn't open, email us
-        directly at <a href="mailto:info@trusshealth.ai">info@trusshealth.ai</a>.
-      </div>
-
-      <form id="contactForm" class="modal-form">
-        <div class="form-group">
-          <label for="contactName">YOUR FULL NAME</label>
-          <input type="text" id="contactName" class="form-control" placeholder="Dr. Sarah Jenkins" autocomplete="name" required />
-        </div>
-        <div class="form-group">
-          <label for="contactEmail">EMAIL ADDRESS</label>
-          <input type="email" id="contactEmail" class="form-control" placeholder="sarah@hospital.org" autocomplete="email" required />
-        </div>
-        <div class="form-group">
-          <label for="contactPhone">PHONE NUMBER (OPTIONAL)</label>
-          <input type="tel" id="contactPhone" class="form-control" placeholder="+91 98765 43210" autocomplete="tel" />
-        </div>
-        <div class="form-group">
-          <label for="contactTarget">DESTINATION OFFICE</label>
-          <input type="text" id="contactTarget" class="form-control" readonly />
-        </div>
-        <div class="form-group">
-          <label for="contactMessage">YOUR MESSAGE OR INQUIRY</label>
-          <textarea id="contactMessage" class="form-control"
-            placeholder="How can we assist your clinical or hospital care team?" required></textarea>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary">Send via Email <span class="arw">→</span></button>
-          <a href="mailto:info@trusshealth.ai" class="btn btn-ghost">Open Email App</a>
-        </div>
-      </form>
-    </dialog>
-
-    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   </main>
 
