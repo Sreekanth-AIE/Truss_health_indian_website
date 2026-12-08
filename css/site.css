@@ -990,35 +990,35 @@ a {
 
 /* ---------- Contact: form beside the offices ---------- */
 #contact {
-  padding-top: clamp(32px, 4vw, 48px);
+  padding-top: clamp(20px, 2.4vw, 36px);
 }
 
 .contact-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
   grid-template-areas:
-    "form head"
+    "head head"
     "form deck";
-  column-gap: clamp(28px, 4vw, 56px);
-  row-gap: 28px;
-  align-items: start;
+  column-gap: clamp(24px, 3vw, 40px);
+  row-gap: 18px;
+  align-items: stretch;
 }
 
 .contact-grid .sec-head {
   grid-area: head;
+  max-width: none;
   margin-bottom: 0;
 }
 
 .contact-grid .sec-title {
-  font-size: clamp(28px, 2.9vw, 38px);
+  font-size: clamp(26px, 2.7vw, 36px);
 }
 
 .contact-panel {
   grid-area: form;
   border: 1px solid var(--line-strong);
   border-radius: 20px;
-  padding: 26px 28px 28px;
+  padding: 22px 26px 24px;
   background: var(--surface);
   box-shadow: 0 30px 60px -40px var(--shadow);
 }
@@ -1028,7 +1028,7 @@ a {
   font-weight: 800;
   font-size: 22px;
   line-height: 1.2;
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .office-deck {
@@ -1044,7 +1044,7 @@ a {
 .office {
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  padding: 24px 26px;
+  padding: 20px 24px;
   background: var(--surface);
   transition: border-color .25s, box-shadow .25s;
 }
@@ -1063,7 +1063,7 @@ a {
 
 .office .label {
   display: block;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .office h3 {
@@ -1076,13 +1076,13 @@ a {
 .office .role {
   font-size: 14px;
   color: var(--ink-soft);
-  margin-bottom: 16px;
+  margin-bottom: 12px;
 }
 
 .office address {
   font-style: normal;
   font-size: 14px;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 
 .office .lines {
@@ -1115,7 +1115,7 @@ a {
 
 .office .partner-note {
   display: block;
-  margin-top: 16px;
+  margin-top: 12px;
   padding-top: 12px;
   border-top: 1px dashed var(--line-strong);
   font-size: 13px;
@@ -1391,7 +1391,7 @@ a {
 
 textarea.form-control {
   resize: vertical;
-  min-height: 96px;
+  min-height: 84px;
 }
 
 .form-actions {
@@ -1540,8 +1540,9 @@ textarea.form-control {
   }
 
   .office-deck.is-deck .offices {
+    flex: 1;
     gap: 0;
-    padding-bottom: 26px;
+    padding-bottom: 18px;
   }
 
   .office-deck.is-deck .office {
@@ -1556,13 +1557,13 @@ textarea.form-control {
 
   .office-deck.is-deck .office[data-pos="1"] {
     z-index: 2;
-    transform: translateY(13px) scale(.95);
+    transform: translateY(9px) scale(.95);
     opacity: .6;
   }
 
   .office-deck.is-deck .office[data-pos="2"] {
     z-index: 1;
-    transform: translateY(26px) scale(.9);
+    transform: translateY(18px) scale(.9);
     opacity: .3;
   }
 
@@ -1570,7 +1571,7 @@ textarea.form-control {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
   }
 
   .deck-tabs button {
