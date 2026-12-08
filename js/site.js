@@ -73,6 +73,64 @@
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
+  /* ---------- Contact: office cards rotate as a deck ----------
+     Each card comes to the front in turn; the active tab's bar shows the time left.
+     Hovering with a mouse, holding a finger on it, or keyboard focus pauses it. */
+  var deck = document.querySelector('.office-deck');
+  if (deck && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    var deckCards = Array.prototype.slice.call(deck.querySelectorAll('.office'));
+    var deckTabs = Array.prototype.slice.call(deck.querySelectorAll('.deck-tabs button'));
+    var frontCard = 0;
+    var holds = {};
+
+    function showCard(index) {
+      frontCard = (index + deckCards.length) % deckCards.length;
+      deckCards.forEach(function (card, i) {
+        var pos = (i - frontCard + deckCards.length) % deckCards.length;
+        card.setAttribute('data-pos', pos);
+        card.inert = pos !== 0;
+      });
+      deckTabs.forEach(function (tab) { tab.removeAttribute('aria-current'); });
+      void deckTabs[frontCard].offsetWidth; /* restart the tab's timer bar */
+      deckTabs[frontCard].setAttribute('aria-current', 'true');
+    }
+
+    function hold(reason, on) {
+      holds[reason] = on;
+      deck.classList.toggle('is-paused', Object.keys(holds).some(function (k) { return holds[k]; }));
+    }
+
+    deckTabs.forEach(function (tab, i) {
+      tab.addEventListener('click', function () { showCard(i); });
+      tab.addEventListener('animationend', function () {
+        if (tab.getAttribute('aria-current') === 'true') showCard(frontCard + 1);
+      });
+    });
+
+    deck.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold('mouse', true); });
+    deck.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold('mouse', false); });
+    deck.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') hold('finger', true); });
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+      document.addEventListener(type, function (e) { if (e.pointerType !== 'mouse') hold('finger', false); });
+    });
+    deck.addEventListener('focusin', function () { hold('focus', true); });
+    deck.addEventListener('focusout', function () { hold('focus', false); });
+
+    /* Only run while the cards are on screen, so visitors see the first office first */
+    hold('offscreen', true);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        hold('offscreen', !entries[0].isIntersecting);
+      }, { threshold: 0.5 }).observe(deck);
+    } else {
+      hold('offscreen', false);
+    }
+
+    deck.classList.add('is-deck');
+    deck.querySelector('.deck-tabs').hidden = false;
+    showCard(0);
+  }
+
   /* ---------- Contact form ---------- */
   var contactForm = document.getElementById('contactForm');
   if (contactForm) {
