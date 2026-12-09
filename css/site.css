@@ -1081,7 +1081,7 @@ a {
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  margin-bottom: 24px;
+  margin: 0 auto 24px;
   box-shadow: 0 10px 24px -12px var(--shadow);
 }
 
