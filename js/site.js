@@ -25,6 +25,11 @@
     }
   });
 
+  /* ---------- Footer: © 2026 becomes © 2026–2027 next year, and so on ---------- */
+  var copyrightYears = document.querySelector('.copyright-years');
+  var thisYear = new Date().getFullYear();
+  if (thisYear > 2026) copyrightYears.textContent = '2026–' + thisYear;
+
   /* ---------- Scroll-in animations ---------- */
   function onVisible(elements, threshold, callback) {
     if (!('IntersectionObserver' in window)) {
