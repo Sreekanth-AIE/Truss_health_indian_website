@@ -8,3 +8,6 @@ logo-png/
 # Brand source files, kept locally only (logo is recreated in images/logo/)
 Letterhead Designs.jpg
 Colour Palette .jpg
+
+# Background-removal tool: separate project, kept out of the website
+backgrem/
