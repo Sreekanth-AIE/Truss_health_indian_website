@@ -269,21 +269,15 @@
       sentNotice.focus();
     }
 
-    /* MailerLite answers with JSONP, the same way its own embed script sends the form */
-    function sendToMailerLite(params, done) {
-      var callback = 'mlContact' + Date.now();
-      var script = document.createElement('script');
-      var timer = setTimeout(function () { finish(null); }, 15000);
-      function finish(result) {
-        clearTimeout(timer);
-        window[callback] = function () {};
-        script.remove();
-        done(result);
-      }
-      window[callback] = finish;
-      script.onerror = function () { finish(null); };
-      script.src = contactForm.action + '?' + params + '&ajax=1&callback=' + callback;
-      document.body.appendChild(script);
+    /* MailerLite takes the form as a POST and answers with JSON */
+    function sendToMailerLite(data, done) {
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 15000);
+      fetch(contactForm.action, { method: 'POST', body: data, signal: controller.signal })
+        .then(function (response) { return response.json(); })
+        .then(function (result) { done(result); })
+        .catch(function () { done(null); })
+        .finally(function () { clearTimeout(timer); });
     }
 
     contactForm.noValidate = true;
@@ -311,7 +305,7 @@
       var data = new FormData(contactForm);
       data.delete('website');
       setSending(true);
-      sendToMailerLite(new URLSearchParams(data).toString(), function (result) {
+      sendToMailerLite(data, function (result) {
         setSending(false);
         if (result && result.success) {
           showSent();
