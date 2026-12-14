@@ -1,0 +1,9 @@
+# Send only what the image needs (the Dockerfile copies named files and folders).
+*
+!*.html
+!robots.txt
+!sitemap.xml
+!css/**
+!js/**
+!images/**
+!docker/**

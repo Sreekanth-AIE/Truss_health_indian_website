@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Truss Health India</title>
+<!-- Shown in place of the site to visitors outside India, so it can't load the site's
+     own CSS or images (those are blocked too): styles and logo are all in this file. -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&family=Montserrat:wght@600;700;800&display=swap" />
+<style>
+  :root {
+    --navy-900: #031c3d;
+    --navy-800: #032654;
+    --navy-700: #013273;
+    --blue-500: #268ff5;
+    --cream-50: #fdf8f4;
+    --cream-200: #fffaf3;
+    --ink-soft: color-mix(in srgb, var(--navy-900) 74%, var(--cream-50));
+    --line: color-mix(in srgb, var(--navy-900) 12%, transparent);
+    --font-display: "Montserrat", system-ui, sans-serif;
+    --font-body: "DM Sans", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    display: grid;
+    place-items: center;
+    padding: 28px;
+    background: var(--cream-50);
+    color: var(--navy-900);
+    font: 400 17px/1.65 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  main {
+    width: 100%;
+    max-width: 34rem;
+    padding: clamp(28px, 6vw, 44px);
+    background: var(--cream-200);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+  }
+  .brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; color: var(--navy-800); }
+  .brand svg { width: 22px; height: 25px; fill: currentColor; }
+  .brand-name { font-family: var(--font-display); font-size: 17px; letter-spacing: .04em; }
+  .brand-name b { font-weight: 800; }
+  .brand-name span { font-weight: 400; }
+  .brand-tag {
+    font-family: var(--font-display); font-size: 10px; font-weight: 600; letter-spacing: .16em;
+    padding: 3px 7px; border: 1px solid var(--line); border-radius: 4px;
+  }
+  h1 {
+    margin: 0 0 14px;
+    font-family: var(--font-display);
+    font-size: clamp(1.45rem, 4.5vw, 1.75rem);
+    line-height: 1.25;
+    font-weight: 800;
+    letter-spacing: -.02em;
+  }
+  p { margin: 0 0 1.05rem; color: var(--ink-soft); }
+  strong { color: var(--navy-900); }
+  .rule { height: 1px; background: var(--line); margin: 1.6rem 0; }
+  .go {
+    display: inline-block;
+    margin-top: .3rem;
+    padding: 13px 24px;
+    border-radius: 999px;
+    background: var(--navy-800);
+    color: var(--cream-50);
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: .9rem;
+    text-decoration: none;
+    transition: background .2s;
+  }
+  .go:hover { background: var(--navy-700); }
+  .go:focus-visible { outline: 3px solid var(--blue-500); outline-offset: 3px; }
+  .fine { font-size: .88rem; margin: 1.5rem 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <span class="brand">
+    <svg viewBox="0 0 182 203" aria-hidden="true">
+      <path d="M0 0h182v21H0zM0 0h21v66H0zM54 48h90v21H54zM123 48h21v155h-21zM102 182h42v21h-42z" />
+    </svg>
+    <span class="brand-name"><b>TRUSS</b> <span>HEALTH</span></span>
+    <span class="brand-tag">INDIA</span>
+  </span>
+
+  <h1>This site is available in India only.</h1>
+
+  <p>
+    Our wound-intelligence programme is currently offered to hospitals and clinics
+    within India, so these pages are not published outside the country.
+  </p>
+
+  <div class="rule"></div>
+
+  <p><strong>Are you in India and seeing this?</strong> Some hospital and corporate
+  networks route their traffic through servers in other countries, which can make
+  an Indian connection look like a foreign one. Write to us and we will send you a
+  direct link straight away.</p>
+
+  <p><a class="go" href="mailto:info@trusshealth.ai?subject=Access%20to%20india.trusshealth.ai">Email info@trusshealth.ai</a></p>
+
+  <p class="fine">
+    If you are enquiring from outside India, we would still be glad to hear from
+    you at the same address.
+  </p>
+</main>
+</body>
+</html>
