@@ -1,0 +1,5 @@
+# All search engines and AI search crawlers may read the whole site
+User-agent: *
+Allow: /
+
+Sitemap: https://india.trusshealth.ai/sitemap.xml
