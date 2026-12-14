@@ -60,19 +60,73 @@
     </div>
   </nav>
 
+  <!-- Gradients for the chart (same as the home page) -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="thermal" x1="0" y1="1" x2="1" y2="0">
+        <stop class="stop-1" offset="0" />
+        <stop class="stop-2" offset="0.42" />
+        <stop class="stop-3" offset="0.72" />
+        <stop class="stop-4" offset="0.9" />
+      </linearGradient>
+    </defs>
+  </svg>
+
   <main>
 
     <section class="section">
-      <div class="wrap">
-        <div class="sec-head">
-          <span class="eyebrow">Page not found</span>
-          <h1 class="sec-title">This page doesn't exist.</h1>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="sec-head">
+            <span class="eyebrow">Page not found</span>
+            <h1 class="sec-title">This page doesn't exist.</h1>
+          </div>
+          <p class="lede">It may have moved, or the address may have a typo.</p>
+          <div class="cta-row">
+            <a href="/index.html" class="btn btn-primary">Go to the home page <span class="arw">→</span></a>
+            <a href="/contact.html" class="btn btn-ghost">Contact us</a>
+          </div>
         </div>
-        <p class="lede">It may have moved, or the address may have a typo.</p>
-        <div class="cta-row">
-          <a href="/index.html" class="btn btn-primary">Go to the home page <span class="arw">→</span></a>
-          <a href="/contact.html" class="btn btn-ghost">Contact us</a>
-        </div>
+
+        <figure class="device">
+          <div class="dev-top">
+            <span class="dev-label">Page Trajectory · Case 404</span>
+            <span class="live lost"><span class="blip"></span>SIGNAL LOST</span>
+          </div>
+
+          <svg class="chart" viewBox="0 0 560 300" role="img"
+            aria-label="A route to the page that stops partway, before reaching it">
+            <g class="chart-grid">
+              <line x1="40" y1="40" x2="540" y2="40" />
+              <line x1="40" y1="110" x2="540" y2="110" />
+              <line x1="40" y1="180" x2="540" y2="180" />
+              <line x1="40" y1="250" x2="540" y2="250" />
+            </g>
+
+            <!-- the route to the page (dashed) -->
+            <path class="chart-predicted" d="M40,220 C150,210 230,150 320,130 C410,110 480,80 540,70" />
+
+            <!-- the visit: follows the route, then stops -->
+            <path class="chart-actual" pathLength="1" d="M40,222 C140,212 210,166 290,138" />
+
+            <!-- where the trail ends -->
+            <g class="chart-alert">
+              <circle class="ring" cx="290" cy="138" r="16" />
+              <circle cx="290" cy="138" r="5.5" />
+              <circle class="pulse" cx="290" cy="138" r="6" />
+            </g>
+
+            <text class="chart-text" x="40" y="284">LINK</text>
+            <text class="chart-text" x="540" y="284" text-anchor="end">PAGE</text>
+            <text class="chart-text" x="46" y="30">ROUTE TO PAGE</text>
+          </svg>
+
+          <div class="dev-readout">
+            <div class="ro"><span class="k">Route</span><span class="v">Followed</span></div>
+            <div class="ro alert"><span class="k">Signal · 404</span><span class="v">Page missing</span></div>
+            <div class="ro"><span class="k">Action</span><span class="v">Go home</span></div>
+          </div>
+        </figure>
       </div>
     </section>
 

@@ -474,6 +474,11 @@ a {
   color: var(--accent);
 }
 
+/* 404 page: the monitor's status shows the alert colour */
+.live.lost {
+  color: var(--alert);
+}
+
 .blip {
   width: 7px;
   height: 7px;
