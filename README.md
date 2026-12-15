@@ -169,6 +169,6 @@ The container speaks plain HTTP on 8080 inside Azure; Azure's ingress handles HT
 
 - **Text or images**: edit the files, rebuild, redeploy. Update `<lastmod>` in `sitemap.xml` for changed pages.
 - **The inline script in the page heads**: if it changes, update its hash in the Content Security Policy.
-- **New page**: add it to the `COPY` line in `Dockerfile`, to `sitemap.xml`, and to the menu and footer of every page.
-- **New blog post**: copy an existing post in `blog/` (it already has the head, menu, footer and structured data), change the title, description, canonical address, dates and text, add a card to `blog.html` and an entry to `sitemap.xml`. Pages in `blog/` link to the rest of the site with `../`.
+- **New page**: put it at the top level (the `Dockerfile` copies every `*.html` there) and add it to `sitemap.xml` and to the menu of every page. nginx needs no change: it serves any file in the site folder by its name.
+- **New blog post**: copy an existing post in `blog/` (it already has the head, menu, footer and structured data), change the title, description, canonical address, dates and text, add a card to `blog.html` and an entry to `sitemap.xml`. Pages in `blog/` link to the rest of the site with `../`. No change to nginx or the `Dockerfile` is needed.
 - **Security**: rebuild monthly and after nginx or Alpine security releases; refresh the India lists every few months.
