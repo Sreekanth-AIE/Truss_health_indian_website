@@ -37,6 +37,7 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
 │   ├── partners/         partnership photos
 │   ├── news/             newsroom photos
 │   ├── certification/    CDSCO, ISO 13485 and JMIR seals
+│   ├── blog/             one photo per blog post (Wikimedia Commons; credit under each photo)
 │   └── link-preview.png  picture shown when a link is shared (WhatsApp, LinkedIn)
 ├── Dockerfile            builds the container
 ├── .dockerignore         keeps everything but the site out of the build

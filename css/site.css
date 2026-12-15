@@ -1402,11 +1402,7 @@ a {
 }
 
 /* ---------- Blog ---------- */
-/* The blog list reuses the newsroom's stories, without pictures */
-.story.no-thumb {
-  grid-template-columns: minmax(0, 1fr);
-}
-
+/* The blog list reuses the newsroom's stories */
 .story h2 {
   font-family: var(--font-display);
   font-weight: 700;
@@ -1470,6 +1466,27 @@ a {
   margin-top: 22px;
   padding-bottom: 28px;
   border-bottom: 1px solid var(--line);
+}
+
+.article-cover {
+  margin-top: 30px;
+}
+
+.article-cover img {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.article-cover figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.article-cover figcaption a {
+  color: inherit;
 }
 
 .article-body {
