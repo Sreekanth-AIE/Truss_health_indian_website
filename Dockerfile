@@ -13,8 +13,9 @@ COPY docker/geo/india-v4.conf docker/geo/india-v6.conf /etc/nginx/geo/
 
 # Only the website: the default page and server config go, nothing else is copied in.
 RUN rm -f /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf
-COPY index.html about.html news.html contact.html careers.html \
+COPY index.html about.html news.html blog.html contact.html careers.html \
      404.html unavailable.html robots.txt sitemap.xml /usr/share/nginx/html/
+COPY blog /usr/share/nginx/html/blog
 COPY css /usr/share/nginx/html/css
 COPY js /usr/share/nginx/html/js
 COPY images /usr/share/nginx/html/images

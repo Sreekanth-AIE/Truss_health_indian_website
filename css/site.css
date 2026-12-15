@@ -277,7 +277,7 @@ a {
 
 .nav-links {
   display: flex;
-  gap: 30px;
+  gap: clamp(18px, 2.2vw, 30px);
   align-items: center;
 }
 
@@ -309,6 +309,7 @@ a {
   padding: 9px 18px;
   border-radius: 100px;
   transition: background .2s, transform .2s;
+  white-space: nowrap;
 }
 
 .nav-links a.pill:hover {
@@ -1398,6 +1399,181 @@ a {
   .story-thumb {
     order: -1;
   }
+}
+
+/* ---------- Blog ---------- */
+/* The blog list reuses the newsroom's stories, without pictures */
+.story.no-thumb {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.story h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(20px, 2.1vw, 26px);
+  line-height: 1.22;
+  letter-spacing: -.01em;
+  margin-bottom: 10px;
+  transition: color .2s;
+}
+
+@media (hover: hover) {
+  .story:hover h2 {
+    color: var(--action);
+  }
+}
+
+/* A blog post */
+.article-page {
+  padding-top: clamp(28px, 4vw, 48px);
+}
+
+.article-wrap {
+  max-width: 760px;
+}
+
+.crumbs {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-bottom: 28px;
+}
+
+.crumbs a {
+  color: var(--action);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  text-decoration: underline;
+}
+
+.article-head h1 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(30px, 4.2vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  margin-bottom: 18px;
+}
+
+.article-head .standfirst {
+  font-size: clamp(18px, 1.8vw, 21px);
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.article-meta {
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin-top: 22px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--line);
+}
+
+.article-body {
+  margin-top: 34px;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.article-body > * + * {
+  margin-top: 18px;
+}
+
+.article-body h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(22px, 2.4vw, 28px);
+  line-height: 1.22;
+  letter-spacing: -.01em;
+  margin-top: 48px;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 1.3em;
+}
+
+.article-body li + li {
+  margin-top: 8px;
+}
+
+.article-body a {
+  color: var(--action);
+}
+
+.article-body sup a {
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0 1px;
+}
+
+.stat-callout {
+  padding: 22px 26px;
+  background: var(--surface);
+  border-left: 4px solid var(--brand);
+  border-radius: 0 12px 12px 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(18px, 1.9vw, 21px);
+  line-height: 1.45;
+}
+
+.article-body > .stat-callout {
+  margin: 30px 0;
+}
+
+.article-cta {
+  margin-top: 52px;
+  padding: clamp(24px, 3vw, 34px);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+}
+
+.article-cta h2 {
+  margin-top: 0;
+  font-size: clamp(20px, 2.1vw, 24px);
+}
+
+.article-cta p {
+  margin: 10px 0 20px;
+  color: var(--ink-soft);
+}
+
+.article-sources {
+  margin-top: 52px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.article-sources h2 {
+  margin-top: 0;
+  font-size: 18px;
+}
+
+.refs {
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.refs a {
+  overflow-wrap: anywhere;
+}
+
+.refs li:target {
+  background: var(--surface);
+}
+
+.article-note {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--ink-soft);
 }
 
 /* ---------- Clickable cards (jobs) ---------- */

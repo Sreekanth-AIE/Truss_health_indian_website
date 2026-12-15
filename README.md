@@ -11,6 +11,7 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
 | Home | `index.html` | Headline, the healing-trajectory chart, the platform (Detect · Predict · Assess) |
 | About | `about.html` | Vision and mission; people (Dr. Kosana, Dr. Alper); partners (AMTZ, KIMS Hospitals, Advanced Wound Healing Clinics, UNLV); CDSCO licence, ISO 13485 and the JMIR study |
 | Newsroom | `news.html` | Conferences, partnerships and milestones; each story links to its LinkedIn post |
+| Blog | `blog.html`, `blog/*.html` | Articles on diabetic foot ulcers, surgical site infections and chronic wounds in India, with sources; one page per post |
 | Contact | `contact.html` | Contact form (sent to MailerLite) beside the three offices |
 | Careers | `careers.html` | Open roles; applications by email |
 | Not found | `404.html` | Shown with a real 404 status for any address that doesn't exist |
@@ -19,11 +20,12 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
 ## Folder structure
 
 ```
-├── index.html, about.html, news.html, contact.html, careers.html
+├── index.html, about.html, news.html, blog.html, contact.html, careers.html
+├── blog/                 one HTML page per blog post
 ├── 404.html              page not found
 ├── unavailable.html      for visitors outside India; styles and logo inside the file
 ├── robots.txt            lets search engines in, points to the sitemap
-├── sitemap.xml           the five pages, for search engines
+├── sitemap.xml           every page and blog post, for search engines
 ├── css/
 │   ├── site.css          all styles; colours, fonts and spacing are variables at the top
 │   └── theme.css         page background colours (one setting)
@@ -80,7 +82,7 @@ docker run -d --name truss-test -p 8088:8080 truss-india:test
 ## Docker image
 
 - **Base**: `nginx:1.30-alpine`, the official nginx image, stable branch 1.30, on Alpine Linux. Version 1.30.9 was released on 9 Dec 2026 with security fixes. Alpine is a minimal Linux made for containers.
-- **Only the site goes in**: the five pages, `404.html`, `unavailable.html`, `robots.txt`, `sitemap.xml`, `css/`, `js/` and `images/`. nginx's default page and default server settings are removed. `.dockerignore` keeps everything else (notes, drafts, Git history) out of the build.
+- **Only the site goes in**: the pages, `blog/`, `404.html`, `unavailable.html`, `robots.txt`, `sitemap.xml`, `css/`, `js/` and `images/`. nginx's default page and default server settings are removed. `.dockerignore` keeps everything else (notes, drafts, Git history) out of the build.
 - **The configuration is copied before the pages**, so changing a page rebuilds only the last layers.
 - **Runs as user `web` (uid 1001) on port 8080**, not as root (see Security).
 - **`nginx -t` runs during the build, as that user**, so a configuration that would fail at start-up fails the build instead.
@@ -168,4 +170,5 @@ The container speaks plain HTTP on 8080 inside Azure; Azure's ingress handles HT
 - **Text or images**: edit the files, rebuild, redeploy. Update `<lastmod>` in `sitemap.xml` for changed pages.
 - **The inline script in the page heads**: if it changes, update its hash in the Content Security Policy.
 - **New page**: add it to the `COPY` line in `Dockerfile`, to `sitemap.xml`, and to the menu and footer of every page.
+- **New blog post**: copy an existing post in `blog/` (it already has the head, menu, footer and structured data), change the title, description, canonical address, dates and text, add a card to `blog.html` and an entry to `sitemap.xml`. Pages in `blog/` link to the rest of the site with `../`.
 - **Security**: rebuild monthly and after nginx or Alpine security releases; refresh the India lists every few months.
