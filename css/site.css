@@ -1518,7 +1518,8 @@ a {
   margin-top: 8px;
 }
 
-.article-body a {
+/* Text links only: buttons keep their own colours */
+.article-body a:not(.btn) {
   color: var(--action);
 }
 
