@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Truss Health India — shared stylesheet
+   Truss Health — shared stylesheet
    ========================================================================== */
 
 /* ---------- Tokens ---------- */
@@ -261,18 +261,6 @@ a {
 
 .brand-name span {
   font-weight: 400;
-}
-
-.brand-tag {
-  font-family: var(--font-display);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  padding: 3px 7px;
 }
 
 .nav-links {
@@ -910,7 +898,7 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center top;
 }
 
 .person-body {
@@ -961,7 +949,7 @@ a {
   }
 
   .person-photo {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
   }
 }
 
@@ -1111,6 +1099,21 @@ a {
   height: auto;
 }
 
+/* Same height as the round seals, so the three card titles line up */
+.reg-photo {
+  height: 132px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+
+.reg-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
 .reg-card .label {
   margin-bottom: 10px;
 }
@@ -1170,6 +1173,11 @@ a {
   .reg-grid {
     grid-template-columns: 1fr;
     max-width: 640px;
+  }
+
+  .reg-photo {
+    height: auto;
+    aspect-ratio: 2;
   }
 }
 
@@ -1346,17 +1354,6 @@ a {
   height: 100%;
   object-fit: cover;
   transition: transform .5s var(--ease);
-}
-
-.story-thumb-seal {
-  display: grid;
-  place-items: center;
-  background: var(--navy-800);
-}
-
-.story-thumb-seal img {
-  width: 62%;
-  height: auto;
 }
 
 @media (hover: hover) {
