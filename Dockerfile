@@ -1,7 +1,4 @@
-# india.trusshealth.ai: the static site, served by nginx on Azure Container Apps.
-#
-# The India address lists in docker/geo/ are made by docker/build-geo.py and
-# committed, so the build is offline and reproducible.
+# trusshealth.ai: the static site, served by nginx on Azure Container Apps.
 
 # nginx 1.30 stable on Alpine. Rebuild monthly, and straight away after an nginx or
 # Alpine security release, so the latest 1.30.x is pulled.
@@ -9,7 +6,6 @@ FROM nginx:1.30-alpine
 
 # Config first, so an edit to a page does not invalidate these layers.
 COPY docker/nginx.conf /etc/nginx/nginx.conf
-COPY docker/geo/india-v4.conf docker/geo/india-v6.conf /etc/nginx/geo/
 
 # Only the website: the default page and server config go, nothing else is copied in.
 RUN rm -f /usr/share/nginx/html/* /etc/nginx/conf.d/default.conf
