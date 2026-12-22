@@ -27,6 +27,7 @@
   --line: color-mix(in srgb, var(--navy-900) 12%, transparent);
   --line-strong: color-mix(in srgb, var(--navy-900) 24%, transparent);
   --shadow: color-mix(in srgb, var(--navy-900) 45%, transparent);
+  --faint: color-mix(in srgb, var(--navy-900) 20%, transparent);
 
   /* Dark panels (hero monitor, mission/vision) */
   --screen: var(--navy-900);
@@ -1236,7 +1237,7 @@ a {
   outline: none;
 }
 
-.lead-story:has(.story-link:focus-visible),
+.slide:has(.story-link:focus-visible),
 .story:has(.story-link:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -1249,59 +1250,160 @@ a {
   color: var(--action);
 }
 
-.lead-story {
+/* All stories in turn at the top; site.js builds it from the list below */
+.carousel {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
-  padding: clamp(24px, 3vw, 36px);
   background: var(--surface);
   border: 1px solid var(--line-strong);
   border-radius: 20px;
+  overflow: hidden;
   margin-bottom: clamp(48px, 6vw, 72px);
-  transition: box-shadow .25s, border-color .25s;
+  touch-action: pan-y;
 }
 
-.lead-text h2 {
+.slides {
+  display: grid;
+}
+
+/* Slides share one cell, so the box is as tall as the longest story and never jumps */
+.slide {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 56px);
+  align-items: center;
+  padding: clamp(20px, 2.6vw, 32px);
+  padding-bottom: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .7s ease, visibility .7s;
+}
+
+.slide.is-current {
+  opacity: 1;
+  visibility: visible;
+}
+
+.slide h3 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(26px, 3vw, 38px);
-  line-height: 1.12;
+  font-size: clamp(23px, 2.7vw, 34px);
+  line-height: 1.14;
   letter-spacing: -.02em;
-  margin-bottom: 16px;
-}
-
-.lead-text .standfirst {
-  font-size: clamp(17px, 1.5vw, 19px);
-  color: var(--ink);
   margin-bottom: 14px;
 }
 
-.lead-text p {
-  color: var(--ink-soft);
-  max-width: 60ch;
+.slide .story-text p:not(.kicker):not(.story-meta) {
+  font-size: 17px;
 }
 
-.lead-text p + p {
-  margin-top: 12px;
+/* The carousel shows how a story begins; the list has the rest */
+.slide h3 + p + p:not(.story-meta) {
+  display: none;
 }
 
-.lead-text .story-meta {
-  margin-top: 22px;
-  color: var(--action);
+.carousel-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px clamp(20px, 2.6vw, 32px) 16px;
 }
 
-.lead-photo {
-  border-radius: 14px;
+.carousel-bars {
+  flex: 1;
+  display: flex;
+  gap: 5px;
+}
+
+.carousel-bars span {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
   overflow: hidden;
-  background: var(--navy-900);
+  background: var(--line);
 }
 
-.lead-photo img {
-  width: 100%;
-  height: auto;
-  transition: transform .5s var(--ease);
+.carousel-bars span::after {
+  content: "";
+  display: block;
+  height: 100%;
+  background: var(--action);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.carousel-bars .is-done::after,
+.carousel-bars .is-current::after {
+  transform: none;
+}
+
+.carousel-foot button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  color: var(--ink-soft);
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: color .2s, border-color .2s;
+}
+
+.carousel-foot button[hidden] {
+  display: none;
+}
+
+.carousel-foot button + button {
+  margin-left: -12px;
+}
+
+.carousel-foot button:hover {
+  color: var(--action);
+  border-color: var(--line-strong);
+}
+
+.carousel-foot svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carousel .icon-play,
+.carousel.is-stopped .icon-pause {
+  display: none;
+}
+
+.carousel.is-stopped .icon-play {
+  display: block;
+}
+
+/* Stories by year: the year rests in the margin while its stories scroll past */
+.news-year {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+
+.news-year + .news-year {
+  margin-top: 44px;
+}
+
+.news-year h2 {
+  position: sticky;
+  top: 104px;
+  align-self: start;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 46px;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--faint);
+  transition: color .4s;
 }
 
 .story-list {
@@ -1338,6 +1440,10 @@ a {
   max-width: 62ch;
 }
 
+.story-text h3 + p + p:not(.story-meta) {
+  margin-top: 8px;
+}
+
 .story-text .story-meta {
   margin-top: 12px;
 }
@@ -1357,12 +1463,11 @@ a {
 }
 
 @media (hover: hover) {
-  .lead-story:hover {
-    border-color: var(--brand);
-    box-shadow: 0 26px 50px -30px var(--shadow);
+  .news-year:hover h2 {
+    color: var(--line-strong);
   }
 
-  .lead-story:hover .lead-photo img,
+  .slide:hover .story-thumb img,
   .story:hover .story-thumb img {
     transform: scale(1.03);
   }
@@ -1371,26 +1476,31 @@ a {
     color: var(--action);
   }
 
-  .lead-story:hover .story-meta .arw,
+  .slide:hover .story-meta .arw,
   .story:hover .story-meta .arw {
     transform: translate(2px, -2px);
   }
 }
 
 @media (max-width: 860px) {
-  .lead-story {
-    grid-template-columns: 1fr;
+  .news-year {
+    display: block;
   }
 
-  .lead-photo {
-    order: -1;
-    max-width: 420px;
+  .news-year h2 {
+    position: static;
+    margin-bottom: 20px;
   }
 }
 
 @media (max-width: 600px) {
   .story {
     grid-template-columns: 1fr;
+  }
+
+  .slide {
+    grid-template-columns: 1fr;
+    align-content: start;
   }
 
   .story-thumb {
@@ -2248,6 +2358,19 @@ textarea.form-control {
 
   @keyframes deck-dwell {
     to { transform: scaleX(1); }
+  }
+
+  /* News: the current story's bar fills up, then the next story comes in */
+  .carousel-bars .is-current::after {
+    animation: bar-fill 8s linear;
+  }
+
+  .carousel.is-paused .carousel-bars .is-current::after {
+    animation-play-state: paused;
+  }
+
+  @keyframes bar-fill {
+    from { transform: scaleX(0); }
   }
 
   /* Home: T mark builds itself once */

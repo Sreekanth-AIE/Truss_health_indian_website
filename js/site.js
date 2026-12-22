@@ -126,15 +126,42 @@
     return 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
+  /* ---------- Rotating boxes (office cards, news) ----------
+     Hovering with a mouse, holding a finger on it, keyboard focus or scrolling it off screen pauses the box.
+     Returns a function for adding further reasons to pause. */
+  function pauseWhileInUse(box) {
+    var holds = {};
+
+    function hold(reason, on) {
+      holds[reason] = on;
+      box.classList.toggle('is-paused', Object.keys(holds).some(function (k) { return holds[k]; }));
+    }
+
+    box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold('mouse', true); });
+    box.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold('mouse', false); });
+    box.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') hold('finger', true); });
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+      document.addEventListener(type, function (e) { if (e.pointerType !== 'mouse') hold('finger', false); });
+    });
+    box.addEventListener('focusin', function (e) { hold('focus', e.target.matches(':focus-visible')); });
+    box.addEventListener('focusout', function () { hold('focus', false); });
+
+    if ('IntersectionObserver' in window) {
+      hold('offscreen', true);
+      new IntersectionObserver(function (entries) {
+        hold('offscreen', !entries[0].isIntersecting);
+      }, { threshold: 0.4 }).observe(box);
+    }
+    return hold;
+  }
+
   /* ---------- Contact: office cards rotate as a deck ----------
-     Each card comes to the front in turn; the active tab's bar shows the time left.
-     Hovering with a mouse, holding a finger on it, or keyboard focus pauses it. */
+     Each card comes to the front in turn; the active tab's bar shows the time left. */
   var deck = document.querySelector('.office-deck');
   if (deck && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
     var deckCards = Array.prototype.slice.call(deck.querySelectorAll('.office'));
     var deckTabs = Array.prototype.slice.call(deck.querySelectorAll('.deck-tabs button'));
     var frontCard = 0;
-    var holds = {};
 
     function showCard(index) {
       frontCard = (index + deckCards.length) % deckCards.length;
@@ -148,11 +175,6 @@
       deckTabs[frontCard].setAttribute('aria-current', 'true');
     }
 
-    function hold(reason, on) {
-      holds[reason] = on;
-      deck.classList.toggle('is-paused', Object.keys(holds).some(function (k) { return holds[k]; }));
-    }
-
     deckTabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () { showCard(i); });
       tab.addEventListener('animationend', function () {
@@ -160,28 +182,92 @@
       });
     });
 
-    deck.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hold('mouse', true); });
-    deck.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hold('mouse', false); });
-    deck.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') hold('finger', true); });
-    ['pointerup', 'pointercancel'].forEach(function (type) {
-      document.addEventListener(type, function (e) { if (e.pointerType !== 'mouse') hold('finger', false); });
-    });
-    deck.addEventListener('focusin', function () { hold('focus', true); });
-    deck.addEventListener('focusout', function () { hold('focus', false); });
-
-    /* Only run while the cards are on screen, so visitors see the first office first */
-    hold('offscreen', true);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        hold('offscreen', !entries[0].isIntersecting);
-      }, { threshold: 0.5 }).observe(deck);
-    } else {
-      hold('offscreen', false);
-    }
-
     deck.classList.add('is-deck');
     deck.querySelector('.deck-tabs').hidden = false;
     showCard(0);
+    pauseWhileInUse(deck);
+  }
+
+  /* ---------- News: every story in turn at the top ----------
+     Built from the list on the page, so a new story only has to be added there.
+     The bar at the bottom fills up, then the next story comes in. */
+  var newsYears = document.querySelector('.news-years');
+  if (newsYears) {
+    var carousel = document.createElement('section');
+    carousel.className = 'carousel';
+    carousel.setAttribute('aria-roledescription', 'carousel');
+    carousel.setAttribute('aria-label', 'Latest news');
+    carousel.innerHTML =
+      '<div class="slides"></div>' +
+      '<div class="carousel-foot"><div class="carousel-bars" aria-hidden="true"></div>' +
+      '<button type="button" data-step="-1" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>' +
+      '<button type="button" class="carousel-toggle" aria-label="Pause the news carousel"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></button>' +
+      '<button type="button" data-step="1" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>';
+    var slideBox = carousel.querySelector('.slides');
+    var barBox = carousel.querySelector('.carousel-bars');
+    var currentSlide = 0;
+
+    var slides = Array.prototype.map.call(newsYears.querySelectorAll('.story'), function (story) {
+      var slide = story.cloneNode(true);
+      var photo = slide.querySelector('img');
+      slide.className = 'slide';
+      photo.setAttribute('data-src', photo.getAttribute('src')); /* loaded when its turn is near */
+      photo.removeAttribute('src');
+      photo.removeAttribute('loading');
+      slideBox.appendChild(slide);
+      barBox.appendChild(document.createElement('span'));
+      return slide;
+    });
+    var bars = Array.prototype.slice.call(barBox.children);
+
+    function loadPhoto(slide) {
+      var photo = slide.querySelector('img');
+      if (!photo.hasAttribute('src')) photo.src = photo.getAttribute('data-src');
+    }
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach(function (slide, i) {
+        slide.classList.toggle('is-current', i === currentSlide);
+        slide.inert = i !== currentSlide;
+      });
+      bars.forEach(function (bar, i) {
+        bar.classList.toggle('is-done', i < currentSlide);
+        bar.classList.remove('is-current');
+      });
+      void barBox.offsetWidth; /* restart the bar */
+      bars[currentSlide].classList.add('is-current');
+      loadPhoto(slides[currentSlide]);
+      loadPhoto(slides[(currentSlide + 1) % slides.length]);
+    }
+
+    barBox.addEventListener('animationend', function () { showSlide(currentSlide + 1); });
+    carousel.querySelectorAll('[data-step]').forEach(function (button) {
+      button.addEventListener('click', function () { showSlide(currentSlide + Number(button.getAttribute('data-step'))); });
+    });
+
+    /* Swipe */
+    var touchX = 0;
+    slideBox.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    slideBox.addEventListener('touchend', function (e) {
+      var moved = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(moved) > 40) showSlide(currentSlide + (moved < 0 ? 1 : -1));
+    });
+
+    newsYears.before(carousel);
+    showSlide(0);
+
+    var holdNews = pauseWhileInUse(carousel);
+    var newsToggle = carousel.querySelector('.carousel-toggle');
+    /* Visitors who ask their device for less motion get no rotation, only the arrows and swipe */
+    newsToggle.hidden = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    newsToggle.addEventListener('click', function () {
+      var stopped = carousel.classList.toggle('is-stopped');
+      holdNews('stopped', stopped);
+      holdNews('focus', false);
+      newsToggle.setAttribute('aria-label', stopped ? 'Play the news carousel' : 'Pause the news carousel');
+      slideBox.setAttribute('aria-live', stopped ? 'polite' : 'off');
+    });
   }
 
   /* ---------- Contact form ---------- */

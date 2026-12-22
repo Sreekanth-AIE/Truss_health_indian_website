@@ -36,7 +36,7 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
 │   ├── people/           portraits
 │   ├── partners/         partnership photos
 │   ├── news/             newsroom photos
-│   ├── certification/    CDSCO, ISO 13485 and JMIR seals
+│   ├── certification/    CDSCO and ISO 13485 seals, JMIR study photo
 │   ├── blog/             one photo per blog post (Wikimedia Commons; credit under each photo)
 │   └── link-preview.png  picture shown when a link is shared (WhatsApp, LinkedIn)
 ├── Dockerfile            builds the container
@@ -58,6 +58,7 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
   - fade-in of sections and the chart drawing as they scroll into view
   - the About page's "on this page" bar
   - the rotating office cards on Contact
+  - the news carousel, built from the stories listed in `news.html`: add a story to the list and it appears in both places
   - the contact form's checks and sending
   - the careers dialog
   - the footer year, which turns "© 2026" into "© 2026–2027" next year, and so on
