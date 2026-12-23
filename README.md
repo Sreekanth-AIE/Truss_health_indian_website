@@ -93,8 +93,7 @@ docker run -d --name truss-test -p 8088:8080 truss-health:test
 
   | Content | Browsers keep it |
   |---|---|
-  | Pages | 5 minutes |
-  | CSS and JavaScript | 1 hour |
+  | Pages, CSS and JavaScript | Checked on every visit, downloaded again only if changed |
   | Images | 1 day |
 
   File names don't change between versions, so these stay short and updates show up quickly.
