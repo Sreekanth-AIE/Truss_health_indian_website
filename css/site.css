@@ -621,8 +621,10 @@ a {
   border-right: 0;
 }
 
-.cap:hover {
-  background: var(--bg-alt);
+@media (hover: hover) {
+  .cap:hover {
+    background: var(--bg-alt);
+  }
 }
 
 .cap .label {
@@ -969,10 +971,12 @@ a {
   transition: transform .25s, box-shadow .25s, border-color .25s;
 }
 
-.partner-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 26px 50px -30px var(--shadow);
-  border-color: var(--brand);
+@media (hover: hover) {
+  .partner-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 26px 50px -30px var(--shadow);
+    border-color: var(--brand);
+  }
 }
 
 .partner-photo {
@@ -989,8 +993,10 @@ a {
   transition: transform .5s var(--ease);
 }
 
-.partner-card:hover .partner-photo img {
-  transform: scale(1.03);
+@media (hover: hover) {
+  .partner-card:hover .partner-photo img {
+    transform: scale(1.03);
+  }
 }
 
 .badge {
@@ -1184,7 +1190,9 @@ a {
 
 /* ---------- Newsroom ---------- */
 .news-page {
-  padding-top: clamp(36px, 5vw, 64px);
+  padding-top: clamp(24px, 4vw, 48px);
+  overflow-x: hidden; /* older browsers */
+  overflow-x: clip; /* the carousel's next card waits off the screen */
 }
 
 .news-wrap {
@@ -1192,8 +1200,7 @@ a {
 }
 
 .news-head {
-  max-width: 720px;
-  margin-bottom: clamp(36px, 5vw, 56px);
+  margin-bottom: clamp(20px, 3vw, 36px);
 }
 
 .news-title {
@@ -1203,6 +1210,10 @@ a {
   line-height: 1.08;
   letter-spacing: -.02em;
   margin: 18px 0 14px;
+}
+
+.news-head .lede {
+  max-width: 760px;
 }
 
 .kicker {
@@ -1230,6 +1241,7 @@ a {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1; /* above the photo, also while it zooms */
   border-radius: inherit;
 }
 
@@ -1250,45 +1262,69 @@ a {
   color: var(--action);
 }
 
-/* All stories in turn at the top; site.js builds it from the list below */
+/* All stories in turn at the top; site.js builds it from the list below.
+   Seen stories rest in a see-through stack at the left; the next one slides in from the right on top.
+   --d is a card's place: 0 in front, -1 and -2 in the stack, 1 off the screen. It follows the finger or mouse */
 .carousel {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 20px;
-  overflow: hidden;
+  --peek: 8px; /* how much of each stacked card shows: thin, like the Contact cards */
   margin-bottom: clamp(48px, 6vw, 72px);
-  touch-action: pan-y;
 }
 
 .slides {
   display: grid;
+  padding-left: calc(2 * var(--peek)); /* the stack's place */
+  cursor: grab;
+  touch-action: pan-y pinch-zoom; /* sideways is ours, up and down scrolls the page */
+  user-select: none;
 }
 
-/* Slides share one cell, so the box is as tall as the longest story and never jumps */
+.slides.is-dragging {
+  cursor: grabbing;
+}
+
+/* All cards share one cell, so the box is as tall as the longest story and never jumps */
 .slide {
   position: relative;
   grid-area: 1 / 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: clamp(24px, 4vw, 56px);
-  align-items: center;
-  padding: clamp(20px, 2.6vw, 32px);
-  padding-bottom: 0;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity .7s ease, visibility .7s;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  box-shadow: -14px 0 36px -22px var(--shadow);
+  overflow: hidden;
+  transform-origin: 0 50%;
+  transform: translateX(calc(max(var(--d), 0) * 100vw + min(var(--d), 0) * var(--peek))) scale(calc(1 + .05 * min(var(--d), 0)));
+  transition: transform .8s var(--ease), opacity .8s var(--ease), visibility .8s;
 }
 
-.slide.is-current {
-  opacity: 1;
-  visibility: visible;
+.slides.is-dragging .slide {
+  transition: none;
+}
+
+/* The photo fills the left side, so the stack shows a strip of each photo */
+.slide .story-thumb {
+  position: relative;
+  order: -1;
+  aspect-ratio: auto;
+  min-height: clamp(300px, 29vw, 390px);
+  border-radius: 0;
+}
+
+.slide .story-thumb img {
+  position: absolute;
+  inset: 0;
+}
+
+.slide .story-text {
+  align-self: center;
+  padding: clamp(20px, 2.1vw, 40px) clamp(22px, 3vw, 44px);
 }
 
 .slide h3 {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: clamp(23px, 2.7vw, 34px);
+  font-size: clamp(22px, 2.3vw, 30px);
   line-height: 1.14;
   letter-spacing: -.02em;
   margin-bottom: 14px;
@@ -1303,84 +1339,34 @@ a {
   display: none;
 }
 
-.carousel-foot {
+/* One dot per story; the current one stretches into a line that fills up */
+.carousel-dots {
   display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 14px clamp(20px, 2.6vw, 32px) 16px;
+  justify-content: center;
+  gap: 8px;
+  padding-left: calc(2 * var(--peek)); /* centered under the front card */
+  margin-top: 20px;
 }
 
-.carousel-bars {
-  flex: 1;
-  display: flex;
-  gap: 5px;
-}
-
-.carousel-bars span {
-  flex: 1;
-  height: 3px;
-  border-radius: 3px;
+.carousel-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 7px;
   overflow: hidden;
-  background: var(--line);
+  background: var(--line-strong);
+  transition: width .5s var(--ease);
 }
 
-.carousel-bars span::after {
+.carousel-dots .is-current {
+  width: 40px;
+}
+
+.carousel-dots .is-current::after {
   content: "";
   display: block;
   height: 100%;
+  border-radius: inherit;
   background: var(--action);
-  transform: scaleX(0);
-  transform-origin: left;
-}
-
-.carousel-bars .is-done::after,
-.carousel-bars .is-current::after {
-  transform: none;
-}
-
-.carousel-foot button {
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  color: var(--ink-soft);
-  background: none;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: color .2s, border-color .2s;
-}
-
-.carousel-foot button[hidden] {
-  display: none;
-}
-
-.carousel-foot button + button {
-  margin-left: -12px;
-}
-
-.carousel-foot button:hover {
-  color: var(--action);
-  border-color: var(--line-strong);
-}
-
-.carousel-foot svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.carousel .icon-play,
-.carousel.is-stopped .icon-pause {
-  display: none;
-}
-
-.carousel.is-stopped .icon-play {
-  display: block;
 }
 
 /* Stories by year: the year rests in the margin while its stories scroll past */
@@ -1467,7 +1453,6 @@ a {
     color: var(--line-strong);
   }
 
-  .slide:hover .story-thumb img,
   .story:hover .story-thumb img {
     transform: scale(1.03);
   }
@@ -1498,9 +1483,55 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .news-title {
+    font-size: 24px;
+    margin: 12px 0 8px;
+  }
+
+  .news-head .lede {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* Short enough to see whole on a small phone: photo and headline */
+  .carousel {
+    --peek: 6px;
+  }
+
   .slide {
     grid-template-columns: 1fr;
     align-content: start;
+  }
+
+  .slide .story-thumb {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+  }
+
+  .slide .story-text {
+    align-self: start;
+    padding: 16px 18px 18px;
+  }
+
+  .slide .kicker {
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: .02em;
+  }
+
+  .slide h3 {
+    font-size: 19px;
+    line-height: 1.22;
+    letter-spacing: -.01em;
+    margin-bottom: 0;
+  }
+
+  .slide h3 ~ p {
+    display: none;
+  }
+
+  .carousel-dots {
+    margin-top: 16px;
   }
 
   .story-thumb {
@@ -1625,8 +1656,7 @@ a {
   margin-top: 8px;
 }
 
-/* Text links only: buttons keep their own colours */
-.article-body a:not(.btn) {
+.article-body a {
   color: var(--action);
 }
 
@@ -1649,24 +1679,6 @@ a {
 
 .article-body > .stat-callout {
   margin: 30px 0;
-}
-
-.article-cta {
-  margin-top: 52px;
-  padding: clamp(24px, 3vw, 34px);
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-}
-
-.article-cta h2 {
-  margin-top: 0;
-  font-size: clamp(20px, 2.1vw, 24px);
-}
-
-.article-cta p {
-  margin: 10px 0 20px;
-  color: var(--ink-soft);
 }
 
 .article-sources {
@@ -1894,9 +1906,11 @@ a {
   transition: padding .22s, background .22s;
 }
 
-.job:hover {
-  padding-left: 22px;
-  background: var(--bg-alt);
+@media (hover: hover) {
+  .job:hover {
+    padding-left: 22px;
+    background: var(--bg-alt);
+  }
 }
 
 .job .idx {
@@ -1944,8 +1958,10 @@ a {
   align-items: center;
 }
 
-.job:hover .arw {
-  transform: translateX(4px);
+@media (hover: hover) {
+  .job:hover .arw {
+    transform: translateX(4px);
+  }
 }
 
 @media (max-width: 760px) {
@@ -2215,6 +2231,26 @@ textarea.form-control {
   flex-wrap: wrap;
 }
 
+.foot-links {
+  display: grid;
+  gap: 10px;
+}
+
+.foot-links a {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color .2s;
+}
+
+@media (hover: hover) {
+  .foot-links a:hover {
+    color: var(--action);
+  }
+}
+
 .foot-logo {
   width: 190px;
   height: auto;
@@ -2251,8 +2287,33 @@ textarea.form-control {
 }
 
 @media (max-width: 640px) {
+  .foot-links {
+    gap: 0;
+  }
+
+  .foot-links a {
+    padding-block: 10px;
+  }
+
   .foot-meta {
     text-align: left;
+  }
+}
+
+/* ---------- Fingers need more room than a mouse pointer ---------- */
+@media (pointer: coarse) {
+  .foot-brand a,
+  .foot-meta a,
+  .office .lines a {
+    padding-block: 11px;
+  }
+
+  .office .lines {
+    gap: 0;
+  }
+
+  .deck-tabs button {
+    min-height: 42px;
   }
 }
 
@@ -2294,6 +2355,15 @@ textarea.form-control {
 
   .office-deck.is-deck .office[data-pos="0"] {
     z-index: 3;
+    transform: translateX(var(--drag, 0));
+  }
+
+  .office-deck.is-deck .offices {
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .office-deck.is-deck .is-dragging .office {
+    transition: none;
   }
 
   .office-deck.is-deck .office[data-pos="1"] {
@@ -2360,29 +2430,30 @@ textarea.form-control {
     to { transform: scaleX(1); }
   }
 
-  /* News: the current story's bar fills up, then the next story comes in */
-  .carousel-bars .is-current::after {
-    animation: bar-fill 8s linear;
+  /* News: the current story's line fills up, then the next story comes in */
+  .carousel-dots .is-current::after {
+    animation: line-fill 5s linear;
   }
 
-  .carousel.is-paused .carousel-bars .is-current::after {
+  .carousel.is-paused .carousel-dots .is-current::after {
     animation-play-state: paused;
   }
 
-  @keyframes bar-fill {
-    from { transform: scaleX(0); }
+  @keyframes line-fill {
+    from { width: 0; }
+    to { width: 100%; }
   }
 
-  /* Home: T mark builds itself once */
-  [data-page="home"] .brand-mark rect {
+  /* T mark in the header draws itself on every page load */
+  .brand-mark rect {
     transform-box: fill-box;
     animation: mark-in .45s var(--ease) both;
     animation-delay: calc(var(--i) * 110ms + 150ms);
   }
 
-  [data-page="home"] .brand-mark .grow-x { transform-origin: left; --from: scaleX(0); }
-  [data-page="home"] .brand-mark .grow-y { transform-origin: top; --from: scaleY(0); }
-  [data-page="home"] .brand-mark .grow-x-rev { transform-origin: right; --from: scaleX(0); }
+  .brand-mark .grow-x { transform-origin: left; --from: scaleX(0); }
+  .brand-mark .grow-y { transform-origin: top; --from: scaleY(0); }
+  .brand-mark .grow-x-rev { transform-origin: right; --from: scaleX(0); }
 
   @keyframes mark-in {
     from { transform: var(--from); }

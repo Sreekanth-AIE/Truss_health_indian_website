@@ -127,8 +127,7 @@
   }
 
   /* ---------- Rotating boxes (office cards, news) ----------
-     Hovering with a mouse, holding a finger on it, keyboard focus or scrolling it off screen pauses the box.
-     Returns a function for adding further reasons to pause. */
+     Hovering with a mouse, holding a finger on it, keyboard focus or scrolling it off screen pauses the box. */
   function pauseWhileInUse(box) {
     var holds = {};
 
@@ -152,7 +151,57 @@
         hold('offscreen', !entries[0].isIntersecting);
       }, { threshold: 0.4 }).observe(box);
     }
-    return hold;
+  }
+
+  /* Follows a finger, and the mouse too if withMouse is on, as it drags a box sideways.
+     onMove gets the distance so far; onEnd gets 1 (next), -1 (previous) or 0 (let go too early). */
+  function dragSideways(box, withMouse, onMove, onEnd) {
+    var start = null;
+    var last = null;
+    var speed = 0;
+    var dragging = false;
+    var justDragged = false;
+
+    box.addEventListener('pointerdown', function (e) {
+      if (!e.isPrimary || (e.pointerType === 'mouse' && (!withMouse || e.button !== 0))) return;
+      start = last = { x: e.clientX, time: e.timeStamp };
+      speed = 0;
+    });
+    box.addEventListener('pointermove', function (e) {
+      if (!start || !e.isPrimary) return;
+      var moved = e.clientX - start.x;
+      if (!dragging) {
+        if (Math.abs(moved) < 8) return;
+        dragging = true;
+        box.setPointerCapture(e.pointerId);
+        box.classList.add('is-dragging');
+      }
+      if (e.timeStamp > last.time) speed = (e.clientX - last.x) / (e.timeStamp - last.time);
+      last = { x: e.clientX, time: e.timeStamp };
+      onMove(moved);
+    });
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+      box.addEventListener(type, function (e) {
+        if (!start || !e.isPrimary) return;
+        var moved = last.x - start.x;
+        start = null;
+        if (!dragging) return;
+        dragging = false;
+        justDragged = true;
+        setTimeout(function () { justDragged = false; }, 0);
+        box.classList.remove('is-dragging');
+        var flicked = Math.abs(speed) > 0.35 && speed * moved > 0;
+        var far = Math.abs(moved) > box.offsetWidth * 0.2;
+        onEnd(type === 'pointerup' && (flicked || far) ? (moved < 0 ? 1 : -1) : 0);
+      });
+    });
+    /* A drag must not open the link under it */
+    box.addEventListener('click', function (e) {
+      if (!justDragged) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
+    box.addEventListener('dragstart', function (e) { e.preventDefault(); });
   }
 
   /* ---------- Contact: office cards rotate as a deck ----------
@@ -186,25 +235,30 @@
     deck.querySelector('.deck-tabs').hidden = false;
     showCard(0);
     pauseWhileInUse(deck);
+
+    /* Touch only: with a mouse, people need to select and copy the address */
+    var officeBox = deck.querySelector('.offices');
+    dragSideways(officeBox, false, function (moved) {
+      officeBox.style.setProperty('--drag', moved + 'px');
+    }, function (step) {
+      officeBox.style.removeProperty('--drag');
+      if (step) showCard(frontCard + step);
+    });
   }
 
   /* ---------- News: every story in turn at the top ----------
      Built from the list on the page, so a new story only has to be added there.
-     The bar at the bottom fills up, then the next story comes in. */
+     Seen stories stack up at the left. Swipe or drag, click the stack, or use the arrow keys;
+     otherwise the next story comes in when the line at the bottom is full. */
   var newsYears = document.querySelector('.news-years');
   if (newsYears) {
     var carousel = document.createElement('section');
     carousel.className = 'carousel';
     carousel.setAttribute('aria-roledescription', 'carousel');
     carousel.setAttribute('aria-label', 'Latest news');
-    carousel.innerHTML =
-      '<div class="slides"></div>' +
-      '<div class="carousel-foot"><div class="carousel-bars" aria-hidden="true"></div>' +
-      '<button type="button" data-step="-1" aria-label="Previous story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>' +
-      '<button type="button" class="carousel-toggle" aria-label="Pause the news carousel"><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" /></svg><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z" /></svg></button>' +
-      '<button type="button" data-step="1" aria-label="Next story"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button></div>';
+    carousel.innerHTML = '<div class="slides"></div><div class="carousel-dots" aria-hidden="true"></div>';
     var slideBox = carousel.querySelector('.slides');
-    var barBox = carousel.querySelector('.carousel-bars');
+    var dotBox = carousel.querySelector('.carousel-dots');
     var currentSlide = 0;
 
     var slides = Array.prototype.map.call(newsYears.querySelectorAll('.story'), function (story) {
@@ -215,59 +269,58 @@
       photo.removeAttribute('src');
       photo.removeAttribute('loading');
       slideBox.appendChild(slide);
-      barBox.appendChild(document.createElement('span'));
+      dotBox.appendChild(document.createElement('span'));
       return slide;
     });
-    var bars = Array.prototype.slice.call(barBox.children);
+    var dots = Array.prototype.slice.call(dotBox.children);
 
-    function loadPhoto(slide) {
-      var photo = slide.querySelector('img');
-      if (!photo.hasAttribute('src')) photo.src = photo.getAttribute('data-src');
+    /* Puts every card in its place; shift is how far a drag has moved them, in cards */
+    function placeSlides(shift) {
+      var count = slides.length;
+      slides.forEach(function (slide, i) {
+        var d = i - currentSlide + shift;
+        d -= Math.round(d / count) * count; /* the last story sits before the first */
+        slide.style.setProperty('--d', d);
+        slide.style.zIndex = Math.round(d) + count; /* newer cards lie on top */
+        slide.style.opacity = Math.max(0, Math.min(1, 1 + 0.35 * d)); /* deeper in the stack, fainter */
+        slide.style.visibility = d > -2.8 && d <= 1 ? 'visible' : 'hidden';
+      });
     }
 
     function showSlide(index) {
       currentSlide = (index + slides.length) % slides.length;
-      slides.forEach(function (slide, i) {
-        slide.classList.toggle('is-current', i === currentSlide);
-        slide.inert = i !== currentSlide;
+      placeSlides(0);
+      slides.forEach(function (slide, i) { slide.inert = i !== currentSlide; });
+      dots.forEach(function (dot, i) { dot.classList.toggle('is-current', i === currentSlide); });
+      [-2, -1, 0, 1].forEach(function (near) {
+        var photo = slides[(currentSlide + near + slides.length) % slides.length].querySelector('img');
+        if (!photo.hasAttribute('src')) photo.src = photo.getAttribute('data-src');
       });
-      bars.forEach(function (bar, i) {
-        bar.classList.toggle('is-done', i < currentSlide);
-        bar.classList.remove('is-current');
-      });
-      void barBox.offsetWidth; /* restart the bar */
-      bars[currentSlide].classList.add('is-current');
-      loadPhoto(slides[currentSlide]);
-      loadPhoto(slides[(currentSlide + 1) % slides.length]);
     }
 
-    barBox.addEventListener('animationend', function () { showSlide(currentSlide + 1); });
-    carousel.querySelectorAll('[data-step]').forEach(function (button) {
-      button.addEventListener('click', function () { showSlide(currentSlide + Number(button.getAttribute('data-step'))); });
+    dotBox.addEventListener('animationend', function () { showSlide(currentSlide + 1); });
+
+    dragSideways(slideBox, true, function (moved) {
+      placeSlides(moved / window.innerWidth);
+    }, function (step) {
+      if (step) showSlide(currentSlide + step);
+      else placeSlides(0);
     });
 
-    /* Swipe */
-    var touchX = 0;
-    slideBox.addEventListener('touchstart', function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
-    slideBox.addEventListener('touchend', function (e) {
-      var moved = e.changedTouches[0].clientX - touchX;
-      if (Math.abs(moved) > 40) showSlide(currentSlide + (moved < 0 ? 1 : -1));
+    /* Only the front card takes clicks itself, so a click on the box is a click on the stack */
+    slideBox.addEventListener('click', function (e) {
+      if (e.target === slideBox) showSlide(currentSlide - 1);
+    });
+
+    carousel.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      showSlide(currentSlide + (e.key === 'ArrowRight' ? 1 : -1));
+      slides[currentSlide].querySelector('a').focus({ preventScroll: true });
     });
 
     newsYears.before(carousel);
     showSlide(0);
-
-    var holdNews = pauseWhileInUse(carousel);
-    var newsToggle = carousel.querySelector('.carousel-toggle');
-    /* Visitors who ask their device for less motion get no rotation, only the arrows and swipe */
-    newsToggle.hidden = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    newsToggle.addEventListener('click', function () {
-      var stopped = carousel.classList.toggle('is-stopped');
-      holdNews('stopped', stopped);
-      holdNews('focus', false);
-      newsToggle.setAttribute('aria-label', stopped ? 'Play the news carousel' : 'Pause the news carousel');
-      slideBox.setAttribute('aria-live', stopped ? 'polite' : 'off');
-    });
+    pauseWhileInUse(carousel);
   }
 
   /* ---------- Contact form ---------- */
