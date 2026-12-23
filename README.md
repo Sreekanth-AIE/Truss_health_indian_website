@@ -14,12 +14,13 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
 | Blog | `blog.html`, `blog/*.html` | Articles on infection and range of motion after knee replacement, diabetic foot screening and chronic wounds, with sources; one page per post |
 | Contact | `contact.html` | Contact form (sent to MailerLite) beside the three offices |
 | Careers | `careers.html` | Open roles; applications by email |
+| Privacy policy | `privacy.html` | What happens to the details people send; linked under the contact form |
 | Not found | `404.html` | Shown with a real 404 status for any address that doesn't exist |
 
 ## Folder structure
 
 ```
-├── index.html, about.html, news.html, blog.html, contact.html, careers.html
+├── index.html, about.html, news.html, blog.html, contact.html, careers.html, privacy.html
 ├── blog/                 one HTML page per blog post
 ├── 404.html              page not found
 ├── robots.txt            lets search engines in, points to the sitemap

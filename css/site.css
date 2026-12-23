@@ -2158,6 +2158,16 @@ textarea.form-control {
   flex-wrap: wrap;
 }
 
+.form-note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.form-note a {
+  color: var(--action);
+}
+
 .careers-note {
   background: var(--bg-alt);
   border: 1px solid var(--line-strong);
