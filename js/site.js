@@ -30,6 +30,77 @@
   var thisYear = new Date().getFullYear();
   if (thisYear > 2026) copyrightYears.textContent = '2026–' + thisYear;
 
+  /* ---------- Cookies: Google Analytics runs only after the visitor accepts ----------
+     The tag is Google's Tag Manager code; what it measures is set at tagmanager.google.com.
+     It loads only on trusshealth.ai, so test copies of the site don't count as visits. */
+  var TAG_ID = 'GTM-WFCFF57C';
+  var ANSWER_KEY = 'truss-cookies';
+  var cookieBox;
+  var analyticsOn = false;
+
+  function savedAnswer() {
+    try { return localStorage.getItem(ANSWER_KEY); } catch (e) { return null; }
+  }
+
+  function startAnalytics() {
+    if (analyticsOn || !/(^|\.)trusshealth\.ai$/.test(location.hostname)) return;
+    analyticsOn = true;
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      analytics_storage: 'granted',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied'
+    });
+    gtag('js', new Date());
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtm.js?id=' + TAG_ID;
+    document.head.appendChild(tag);
+  }
+
+  function deleteAnalyticsCookies() {
+    document.cookie.split('; ').forEach(function (cookie) {
+      var name = cookie.split('=')[0];
+      if (/^_ga/.test(name)) document.cookie = name + '=; Max-Age=0; Path=/; Domain=trusshealth.ai';
+    });
+  }
+
+  function answerCookies(answer) {
+    try { localStorage.setItem(ANSWER_KEY, answer); } catch (e) { /* asked again on the next page */ }
+    cookieBox.remove();
+    cookieBox = null;
+    if (answer === 'yes') startAnalytics();
+    else if (analyticsOn) location.reload(); /* the only way to stop a running tag */
+  }
+
+  function askCookies() {
+    if (cookieBox) return;
+    cookieBox = document.createElement('section');
+    cookieBox.className = 'cookie-box';
+    cookieBox.tabIndex = -1;
+    cookieBox.setAttribute('aria-label', 'Cookies');
+    cookieBox.innerHTML = '<p><strong>This website uses cookies</strong> We use Google Analytics cookies ' +
+      'to understand how people use our website. <a>Privacy policy</a></p>' +
+      '<div class="cookie-answers"><button type="button" class="btn btn-ghost" value="no">Reject cookies</button>' +
+      '<button type="button" class="btn btn-ghost" value="yes">Accept cookies</button></div>';
+    cookieBox.querySelector('a').href = document.querySelector('.foot-meta a[href$="privacy.html"]').href;
+    cookieBox.querySelectorAll('button').forEach(function (button) {
+      button.addEventListener('click', function () { answerCookies(button.value); });
+    });
+    document.body.prepend(cookieBox);
+  }
+
+  document.querySelector('.cookie-settings button').addEventListener('click', function () {
+    askCookies();
+    cookieBox.focus();
+  });
+
+  if (savedAnswer() === 'yes') startAnalytics();
+  else if (savedAnswer() === 'no') deleteAnalyticsCookies();
+  else askCookies();
+
   /* ---------- Scroll-in animations ---------- */
   function onVisible(elements, threshold, callback) {
     if (!('IntersectionObserver' in window)) {

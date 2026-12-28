@@ -23,6 +23,7 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
 ├── index.html, about.html, news.html, blog.html, contact.html, careers.html, privacy.html
 ├── blog/                 one HTML page per blog post
 ├── 404.html              page not found
+├── google95043aa3351235d9.html   proves to Google Search Console that the site is ours; never rename, edit or delete it
 ├── robots.txt            lets search engines in, points to the sitemap
 ├── sitemap.xml           every page and blog post, for search engines
 ├── css/
@@ -58,11 +59,13 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
   - the news carousel, built from the stories listed in `news.html`: add a story to the list and it appears in both places
   - the contact form's checks and sending
   - the careers dialog
+  - the cookie question, and Google Analytics for visitors who accept
   - the footer year, which turns "© 2026" into "© 2026–2027" next year, and so on
 
   The site still reads correctly with JavaScript off.
 - **Contact form**: posts straight from the visitor's browser to MailerLite (`assets.mailerlite.com`) and reads the reply, so the visitor stays on the page and sees our own thank-you. The site itself stores nothing. A hidden field catches spam bots.
-- **Placeholders**: Google Analytics (all pages) and the Search Console tag (home page) are written in but commented out, waiting for their IDs.
+- **Google Analytics**: runs through Google Tag Manager (`GTM-WFCFF57C`), loaded by `js/site.js` on every page. Nothing is loaded from Google Tag Manager or Analytics until the visitor accepts cookies; advertising use is always denied. "Cookie settings" in the footer asks again, and rejecting deletes the cookies. It runs only on trusshealth.ai, so test copies show the question but count nothing. What is measured is set at tagmanager.google.com. If that changes, `privacy.html` may need to change too.
+- **Google Search Console**: two proofs that the site is ours, the file above and the `google-site-verification` tag on the home page. Both must stay.
 
 ## Run it locally
 
@@ -134,17 +137,17 @@ docker run -d --name truss-test -p 8088:8080 truss-health:test
 | Directive | Allows |
 |---|---|
 | `default-src 'self'` | Anything not listed below: only from our own site |
-| `script-src 'self' 'sha256-…'` | Our `js/site.js`, plus the one-line inline script in each page's head (it marks that JavaScript is on), allowed by its exact fingerprint. **If that line changes, update the hash** |
+| `script-src 'self' 'sha256-…' https://www.googletagmanager.com` | Our `js/site.js`, Google Tag Manager, plus the one-line inline script in each page's head (it marks that JavaScript is on), allowed by its exact fingerprint. **If that line changes, update the hash** |
 | `style-src 'self' 'unsafe-inline' https://fonts.googleapis.com` | Our CSS, Google Fonts' CSS, and inline styles (the logo animation uses them) |
 | `font-src https://fonts.gstatic.com` | Google Fonts files |
-| `img-src 'self'` | Our own images only |
-| `connect-src 'self' https://assets.mailerlite.com` | The contact form sending to MailerLite |
+| `img-src 'self'` and two Google addresses | Our own images, and Google Analytics' measuring requests |
+| `connect-src 'self' https://assets.mailerlite.com` and three Google addresses | The contact form sending to MailerLite, and Google Analytics sending visits |
 | `form-action 'self' https://assets.mailerlite.com` | Where a form may be sent |
 | `frame-ancestors 'none'` | No site may frame ours |
 | `base-uri 'self'`, `object-src 'none'` | No page-address tricks, no plug-ins |
 | `upgrade-insecure-requests` | Anything requested over `http://` is fetched over HTTPS |
 
-When Google Analytics is switched on, add `https://www.googletagmanager.com` to `script-src`, and `https://*.google-analytics.com` to `connect-src` and `img-src`. Otherwise the policy blocks it.
+The Google addresses are [Google's own list](https://developers.google.com/tag-platform/security/guides/csp) for Tag Manager with Analytics. A new kind of tag added in Tag Manager may need more addresses here; until then the policy blocks it.
 
 ### HTTPS
 
