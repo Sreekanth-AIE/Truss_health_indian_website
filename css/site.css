@@ -701,6 +701,57 @@ a {
   }
 }
 
+/* ---------- Clinical research ---------- */
+.research {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding: clamp(32px, 5vw, 64px);
+  background: var(--screen);
+  color: var(--screen-ink);
+  border-radius: 20px;
+}
+
+.research-count {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.research-count strong {
+  display: block;
+  font-size: clamp(64px, 9vw, 120px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+
+.research .eyebrow {
+  color: var(--screen-muted);
+}
+
+.research .sec-title {
+  font-size: clamp(24px, 2.8vw, 34px);
+  text-wrap: balance;
+}
+
+.research .sec-title + p {
+  margin-top: 16px;
+  color: color-mix(in srgb, var(--cream-50) 80%, var(--navy-900));
+}
+
+.research .reg-link {
+  display: inline-block;
+  color: var(--screen-ink);
+}
+
+@media (max-width: 760px) {
+  .research {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ---------- Mission / vision ---------- */
 .mv {
   background: var(--screen);
@@ -964,6 +1015,7 @@ a {
 }
 
 .partner-card {
+  position: relative;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
   overflow: hidden;
@@ -996,6 +1048,10 @@ a {
 @media (hover: hover) {
   .partner-card:hover .partner-photo img {
     transform: scale(1.03);
+  }
+
+  .partner-card:hover .arw {
+    transform: translate(2px, -2px);
   }
 }
 
@@ -1231,13 +1287,15 @@ a {
   letter-spacing: .16em;
 }
 
-.story-link {
+.story-link,
+.partner-link {
   color: inherit;
   text-decoration: none;
 }
 
-/* The headline link covers the whole story, so the image and text are one target */
-.story-link::after {
+/* The headline link covers the whole card, so the image and text are one target */
+.story-link::after,
+.partner-link::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1245,11 +1303,13 @@ a {
   border-radius: inherit;
 }
 
-.story-link:focus-visible {
+.story-link:focus-visible,
+.partner-link:focus-visible {
   outline: none;
 }
 
 .slide:has(.story-link:focus-visible),
+.partner-card:has(.partner-link:focus-visible),
 .story:has(.story-link:focus-visible) {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
@@ -1866,7 +1926,7 @@ a {
   opacity: .6;
 }
 
-.office .partner-note {
+.office .facility-note {
   display: block;
   margin-top: 12px;
   padding-top: 12px;

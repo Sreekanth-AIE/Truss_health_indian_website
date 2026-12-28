@@ -8,7 +8,7 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
 
 | Page | File | What it shows |
 |---|---|---|
-| Home | `index.html` | Headline, the healing-trajectory chart, the platform (Predict · Detect · Assess) |
+| Home | `index.html` | Headline, the healing-trajectory chart, the platform (Predict · Detect · Assess), clinical research |
 | About | `about.html` | Vision and mission; people (Dr. Kosana, Dr. Alper); partners (KIMS Hospitals, AMTZ, Advanced Wound Healing Clinics, UNLV); CDSCO license, ISO 13485 and the JMIR study |
 | Newsroom | `news.html` | Carousel of every story, then all stories by year; each story links to its LinkedIn post |
 | Blog | `blog.html`, `blog/*.html` | Articles on infection and range of motion after knee replacement, diabetic foot screening and chronic wounds, with sources; one page per post |
