@@ -85,7 +85,7 @@
       'to understand how people use our website. <a>Privacy policy</a></p>' +
       '<div class="cookie-answers"><button type="button" class="btn btn-ghost" value="no">Reject cookies</button>' +
       '<button type="button" class="btn btn-ghost" value="yes">Accept cookies</button></div>';
-    cookieBox.querySelector('a').href = document.querySelector('.foot-meta a[href$="privacy.html"]').href;
+    cookieBox.querySelector('a').href = document.querySelector('.foot-meta a[href$="privacy"]').href;
     cookieBox.querySelectorAll('button').forEach(function (button) {
       button.addEventListener('click', function () { answerCookies(button.value); });
     });

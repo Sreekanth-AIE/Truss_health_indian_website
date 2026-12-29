@@ -11,7 +11,7 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
 | Home | `index.html` | Headline, the healing-trajectory chart, the platform (Predict · Detect · Assess), clinical research |
 | About | `about.html` | Vision and mission; people (Dr. Kosana, Dr. Alper); partners (KIMS Hospitals, AMTZ, Advanced Wound Healing Clinics, UNLV); CDSCO license, ISO 13485 and the JMIR study |
 | Newsroom | `news.html` | Carousel of every story, then all stories by year; each story links to its LinkedIn post |
-| Blog | `blog.html`, `blog/*.html` | Articles on infection and range of motion after knee replacement, diabetic foot screening and chronic wounds, with sources; one page per post |
+| Blog | `blog.html`, `blog/*.html` | Articles on infection and range of motion after knee replacement, knee replacement with diabetes and chronic wounds, with sources; one page per post |
 | Contact | `contact.html` | Contact form (sent to MailerLite) beside the three offices |
 | Careers | `careers.html` | Open roles; applications by email |
 | Privacy policy | `privacy.html` | What happens to the details people send; linked under the contact form |
@@ -69,7 +69,7 @@ It is a plain static site (HTML, CSS and JavaScript, no framework and no build s
 
 ## Run it locally
 
-Needs Docker Desktop.
+Needs Docker Desktop. Opening the files by double-clicking shows a page, but its links to other pages don't work: they have no `.html`, and it takes the server (or GitHub Pages) to find the right file.
 
 ```
 docker build -t truss-health:test .
@@ -91,7 +91,7 @@ docker run -d --name truss-test -p 8088:8080 truss-health:test
 ## nginx (`docker/nginx.conf`)
 
 - **One server on port 8080.** Azure's ingress takes visitors on HTTPS (443) and passes them to it.
-- **Pages by name**: `/about.html`, `/css/site.css` and so on. `/` serves `index.html`.
+- **Addresses without `.html`**: `/about` shows `about.html`, `/blog/<post>` shows the post, `/` shows `index.html`. An address typed with `.html` or with a `/` at the end is redirected to the clean one. The exception is Google's Search Console file, which must keep its full name.
 - **Real 404s**: a missing address gets `404.html` with status 404, so search engines don't index error pages.
 - **Caching**:
 
@@ -157,6 +157,6 @@ The container speaks plain HTTP on 8080 inside Azure; Azure's ingress handles HT
 
 - **Text or images**: edit the files, rebuild, redeploy. Update `<lastmod>` in `sitemap.xml` for changed pages.
 - **The inline script in the page heads**: if it changes, update its hash in the Content Security Policy.
-- **New page**: put it at the top level (the `Dockerfile` copies every `*.html` there) and add it to `sitemap.xml` and to the menu of every page. nginx needs no change: it serves any file in the site folder by its name.
-- **New blog post**: copy an existing post in `blog/` (it already has the head, menu, footer and structured data), change the title, description, canonical address, dates and text, add a card to `blog.html` and an entry to `sitemap.xml`. Pages in `blog/` link to the rest of the site with `../`. No change to nginx or the `Dockerfile` is needed.
+- **New page**: put it at the top level (the `Dockerfile` copies every `*.html` there) and add it to `sitemap.xml` and to the menu of every page. Use lowercase letters, digits and hyphens in the file name, and write links and addresses without `.html`. nginx needs no change.
+- **New blog post**: copy an existing post in `blog/` (it already has the head, menu, footer and structured data), change the title, description, canonical address, dates and text, add a card to `blog.html` and an entry to `sitemap.xml`. Pages in `blog/` link to the rest of the site with `../`, without `.html` (`../about`; the home page is `../`). No change to nginx or the `Dockerfile` is needed.
 - **Security**: rebuild monthly and after nginx or Alpine security releases.
