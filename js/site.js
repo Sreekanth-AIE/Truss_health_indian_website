@@ -92,9 +92,11 @@
     document.body.prepend(cookieBox);
   }
 
-  document.querySelector('.cookie-settings button').addEventListener('click', function () {
-    askCookies();
-    cookieBox.focus();
+  document.querySelectorAll('.cookie-settings button, .policy-cookies').forEach(function (button) {
+    button.addEventListener('click', function () {
+      askCookies();
+      cookieBox.focus();
+    });
   });
 
   if (savedAnswer() === 'yes') startAnalytics();
